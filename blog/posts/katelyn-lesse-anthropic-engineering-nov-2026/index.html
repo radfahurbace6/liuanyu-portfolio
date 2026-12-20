@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Katelyn Lesse 拆解 Anthropic 2026 工程真相：用 Agent 把核心 Python API 重写成 Rust — 刘安宇</title>
+    <meta name="description" content="Anthropic 平台工程负责人 Katelyn Lesse 在 The Pragmatic Engineer 的近两小时长谈中，公开了前沿实验室最硬核的研发内幕：非 Rust 专家小团队如何靠 Agent 在 5—6 个月重写承载全量 Token 的核心 API，用生产影子流量取代逐行 Code Review。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/katelyn-lesse-anthropic-engineering-nov-2026/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Katelyn Lesse 拆解 Anthropic 2026 工程真相：用 Agent 把核心 Python API 重写成 Rust — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/katelyn-lesse-anthropic-engineering-nov-2026/">
+    <meta property="og:description" content="Anthropic 平台工程负责人 Katelyn Lesse 在 The Pragmatic Engineer 的近两小时长谈中，公开了前沿实验室最硬核的研发内幕：非 Rust 专家小团队如何靠 Agent 在 5—6 个月重写承载全量 Token 的核心 API，用生产影子流量取代逐行 Code Review。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/covers/katelyn-lesse-anthropic-engineering-nov-2026.webp">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-CZTZd4Pr.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-CiKHjsCl.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-CttUf_8k.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>Katelyn Lesse 拆解 Anthropic 2026 工程真相：用 Agent 把核心 Python API 重写成 Rust</h1><p>刘安宇 · 2026.11.25</p>
+    <p>Anthropic 平台工程负责人 Katelyn Lesse 在 The Pragmatic Engineer 的近两小时长谈中，公开了前沿实验室最硬核的研发内幕：非 Rust 专家小团队如何靠 Agent 在 5—6 个月重写承载全量 Token 的核心 API，用生产影子流量取代逐行 Code Review。</p><p>如果你想知道一家站在 AI 最前沿的公司，自己每天到底是怎么写代码、做评审、扛线上故障的，Katelyn Lesse 在 The Pragmatic Engineer 的这期 1 小时 50 分钟访谈几乎就是 2026 年软件工程的现场解剖图。作为掌管 Claude 核心推理 API 与底层平台基础设施的负责人，她毫无保留地复盘了一个听起来像天方夜谭的项目：一支人数不多、且成员都不是 Rust 专家的工程小队，在 5 到 6 个月内，靠 AI Agent 写下绝大部分实现代码，把承载每一颗 Claude Token 的 Python 单体核心 API 彻底重写进了 Rust。更颠覆传统工程教科书的是验证手段——面对海量 Agent 生成代码，团队果断放弃了无效的逐行人工 Code Review，转而用“生产影子流量实时比对 + Rust 强类型编译器”兜底，人类只精审约 20% 存在行为差异或高复杂度的关键代码；同时上线 Claude 风险分类器自动放行低风险 PR，却依然死守一条铁律：线上半夜炸了，被叫醒背锅的永远是人类团队。</p>
+    <a href="https://www.youtube.com/watch?v=9oNvKMd7xJo">How Anthropic builds software in 2026 with Katelyn Lesse</a>
+    <h2>一、心脏换瓣手术：非 Rust 专家小队 5—6 个月重写核心 API</h2><p>在软件工程史上，把承载公司全部核心流量的单体服务跨语言重写，历来是最容易烂尾的“死亡行军”项目。Anthropic 早年为了抢研发速度，把对外提供每一颗 Claude Token 的核心 Messages API 写在了 Python 单体架构里。随着请求吞吐量按数量级飙升，Python 的 GIL 锁、内存开销、尾延迟抖动和并发瓶颈越来越藏不住，迁往 Rust 成了迟早要啃的硬骨头。</p><p>按传统大厂的人力算法，这种级别的底层重写，得先花半年去外部高薪挖一排资深 Rust 系统工程师，再搭一两年双轨并行期，期间新业务还得停滞让路。但 Katelyn Lesse 披露的实际打法让主持人 Gergely Orosz 都听愣了：挑大梁的是一支规模不大、且最初几乎没有资深 Rust 专家的内部工程团队，整个迁移从启动到落地只用了大约 5 到 6 个月。</p><p>决定成败的不是团队突击背熟了 Rust 生命周期语法，而是人机分工的彻底重排。人类工程师牢牢攥住系统架构、协议边界、内存与并发模型以及故障降级策略；而繁琐的 Rust 语法实现、数据结构序列化、错误类型转换和样板代码，绝大部分直接交给 Claude Agent 在内循环里反复生成并对照编译器报错自我修正。语言熟悉度这堵曾经挡住无数团队十年的高墙，在强模型与强编译器联手下第一次变矮了。</p><h2>二、告别逐行 Code Review：生产影子流量 + Rust 编译器接管验证</h2><p>一旦 AI Agent 开始以远超人类打字速度的吞吐量提交代码，传统研发流程里第一个崩盘的环节就是人工 Code Review。几千行甚至上万行的新语言代码砸进 PR 队列，人类审查者就算瞪大眼睛通读，也极易陷入“橡皮图章疲劳”，根本抓不住深埋在边界条件里的隐蔽行为偏差。</p><p>Katelyn 团队没有硬着头皮逼大家熬夜逐行看 Diff，而是直接换了一套验证范式：生产影子流量（Production Shadow Traffic）+ Rust 强编译器。具体做法非常干脆——把线上真实的客户端请求实时复制一份，同时打给老的 Python 生产服务和新的 Rust 服务，但只把 Python 的结果返回给用户，后台则用自动化比对管线逐字段校验两套服务的响应体、状态码、流式分块时序和异常行为。</p><p>这套“编译期硬约束 + 运行期真实流量对账”的组合拳，威力远超人肉肉眼扫描。Rust 编译器在编译阶段就先替你灭掉了空指针、数据竞争和大量内存安全漏洞；线上影子流量则用百万级真实脏请求、怪异 Header 和极端长上下文，把所有和旧系统不一致的边角逻辑全部逼出来。Agent 拿到差异报告后直接定位修复、重跑比对，直到新旧输出在海量真实流量下严丝合缝。</p><pre><code>Client Request ──▶ [ Legacy Python Core API ] ──▶ Live Response to User
+        │
+        └── (async mirror) ──▶ [ Agent-Authored Rust API ]
+                                        │
+                                        ▼
+                       [ Automated Response &amp; Latency Diff ]
+                         ├── Exact Match (80%) ──▶ Auto-Pass Inner Loop
+                         └── Divergence / Edge Case (20%) ──▶ Human Deep Inspection</code></pre><h2>三、把人类注意力留给那 20%：精审分歧点，放手内循环</h2><p>放弃逐行审查，不等于把质量拱手让给黑盒。Katelyn 给出了一组极有参考价值的实操比例：在庞大的 Agent 生成代码库里，人类工程师大约只深度精审了 20% 的代码。剩下的 80% 只要能通过类型检查、单元与集成测试以及线上影子流量零差异验证，就允许 Agent 在内循环里自行打磨收口。</p><p>那 20% 被人类工程师拎出来逐行拆解的代码，全都是最要命的地方：影子流量比对器报出细微行为分歧的模块、涉及计费配额与安全鉴权的核心路径、高并发背压与流式中断处理的状态机，以及那些自动验证暂时覆盖不到的系统边界。</p><p>这种“二八审查法”彻底改写了高级工程师的一天。过去资深员工大量时间被消耗在看命名规范、查重复判空和挑格式毛病上；如今机械正确性交给编译器和验证网兜底，人类稀缺的认知带宽全部集中到架构取舍、不变量定义和真正致命的异常路径上。这才是高杠杆工程的正确打开方式。</p><h2>四、Claude PR 分类器：砍掉机械审批，把评审资源让给高风险改动</h2><p>除了核心 API 重写这种大工程，Katelyn 还揭秘了 Anthropic 日常研发提效的另一把利器：内部部署的 Claude PR 风险分类器。在几乎所有中大型科技公司里，最让工程师抓狂的摩擦之一，就是哪怕只改了一行 SDK 版本号、升一个常规依赖或者修一个偶发抖动的测试用例，也必须走完僵硬的“至少一名同事 LGTM 才能合入”流程，白白卡住半天上下文切换。</p><p>Anthropic 的做法是用专门训练和调优的内部 Claude 分类器，第一时间扫描每一个提交进来的代码变更（Diff），结合修改路径、影响面、历史故障特征和依赖图谱，给这个 PR 打出清晰的风险定级。对于确定属于低风险、机械性的常规改动，系统直接放行、绕过强制人工审查；而一旦触及核心服务配置、安全权限或高扇出接口，分类器不仅强制拦下，还会精准路由给最懂这块代码的负责人。</p><p>这套机制的价值在于打破了“所有代码变更同等对待”的官僚惯性。当低噪音 PR 不再塞满同事的收件箱，工程师面对真正被路由到自己桌上的高风险 PR 时，反而能拿出更清醒、更严肃的审查质量。</p><h2>五、Agent 上线值班第一线，但“半夜背锅的永远是人类”</h2><p>AI 写代码、AI 审 PR 之后，下一步自然就轮到了线上运维（On-Call）。Katelyn 透露，Anthropic 已经把 AI Agent 顶到了生产事故响应的最前线。当监控告警半夜拉响时，最先冲上去查日志、拉指标曲线、翻最近合入的变更记录、拼出初步故障假设的，往往是值守 Agent，它会在几分钟内把整理好的分诊上下文打包递到人类眼前，省掉工程师迷迷糊糊爬起来手敲几十条查询命令的煎熬。</p><p>但 Katelyn 在这个节点上敲下了一记极重的警钟：无论代码是谁写的、PR 是哪个分类器放行的、告警是哪个 Agent 先查的，生产可靠性的归属权（Ownership）一丁点都没有转移给模型。如果服务崩了、延迟炸了、客户请求掉线了，半夜手机响铃、必须站出来把系统救回来并写复盘报告的，100% 还是负责该服务的那个具体人类工程团队。</p><p>这条铁律堵死了 AI 时代最危险的组织滑坡——“甩锅给模型”。一旦团队默认“这是 Claude 写的，坏了不怪我”，工程纪律一周内就会彻底崩塌。把所有权死死钉在人类肩膀上，反而会倒逼每个团队自发去打磨更严密的验证网和灰度开关，因为大家心里门儿清：如果放任 Agent 裸奔上线，半夜睡不了觉的是自己。</p><p>工程管理铁律：可以让 Agent 写代码、审低危 PR、做告警初诊，但永远不要把生产事故的追责链条挂在 AI 头上。谁上线、谁值班、谁兜底，责任边界越硬，团队搭建自动化护栏的动力越足。</p><h2>六、岗位边界消融与招聘重构：从背语法转向系统判断力</h2><p>访谈后半段，Katelyn 聊到了一个让很多传统程序员坐立难安的组织变化：在 Anthropic 内部，研发与非研发的工种墙正在肉眼可见地塌下来。过去产品经理（PM）想改一个小交互、加一个内部工具特性，得写需求文档、排期等工程师空出手来；现在不少产品经理和跨职能成员直接打开 Claude，自己就把货真价实的功能代码跑通、过测试并提上了生产流程。</p><p>当“把想法翻译成可运行语法”的门槛被大幅拉平，软件工程师的核心身价究竟还剩什么？Katelyn 给出的答案非常清晰：系统级判断力、架构边界设计、安全与可靠性建模，以及搭建高置信度验证框架的能力。换句话说，手写代码的速度不再是护城河，能看穿复杂分布式系统在十倍流量下会在哪儿断裂、知道该设计什么实验去证伪 Agent 的产物，才是资深工程师真正不可替代的杠杆。</p><p>这种转变也直接倒逼前沿实验室大改招聘面试体系。继续在白板上考候选人背诵冷门语言 API 或死记硬背刷题模板，已经测不出他们在 2026 年真实研发环境里的战斗力。未来的面试更看重一个人面对模糊系统难题时的拆解品味、排障直觉，以及驾驭并校验高吞吐 AI 工具链的综合工程素养。</p>
+    <ul><li>一支不含资深 Rust 专家的小团队，在 5 到 6 个月内借力 AI Agent 把承载全量 Claude Token 的 Python 核心单体 API 重写为 Rust，人类负责架构边界与系统设计，模型负责语法细节与样板实现。</li><li>逐行人工 Code Review 在 Agent 时代已成瓶颈：Anthropic 用线上真实“生产影子流量（Shadow Traffic）”同步回放新旧服务并自动比对响应差异，配合 Rust 强类型与借用检查器提供确定性保障。</li><li>人类审查资源向高杠杆处集中：工程师不再通读所有生成代码，而是只深度精审大约 20% 被自动验证器标出行为偏差或涉及核心状态机的高风险代码。</li><li>内部上线基于 Claude 的 PR 风险分类器，针对依赖版本升级、SDK 常规同步、不稳定测试修复等低风险机械改动，直接绕过强制人工审批，大幅削减评审排队。</li><li>AI Agent 已进入线上运维第一线，在生产告警触发时先执行初步日志检索、根因排查与分诊，但生产可用性的最终归属与值班追责 100% 留在人类工程团队身上。</li><li>研发岗位边界迅速消融：产品经理等非传统研发角色已能用 Claude 直接交付真实生产特性，推动前沿实验室把工程招聘从死记硬背算法语法，全面转向系统判断力与验证设计能力。</li></ul><p>Katelyn Lesse 这场访谈最解气的地方，是彻底打破了过去两年关于“AI 写代码只能做玩具原型、上不了高并发核心生产”的刻板偏见。承载全公司每一颗 Claude Token 的核心 Messages API，论流量、论延迟敏感度、论故障代价，都是 Anthropic 心脏里的主动脉。一支不懂 Rust 的小队在半年内把它从 Python 平滑迁进 Rust，靠的绝不是盲目相信模型不会写 Bug，而是把工程重心从“人肉盯代码”彻底改造成了“建确定性验证网”。
+
+这其实给所有团队指明了 2026 年底最值钱的工程升级方向：别再纠结怎么写更花哨的提示词让模型一次写对，先把你的类型系统选硬、把影子流量和回归比对工具搭稳、把灰度回滚做扎实。只要验证闭环足够硬，语言壁垒和人手瓶颈都会瞬间塌方；反过来，如果你的项目连自动化测试和流量回放都没有，盲目引入编码 Agent 只会以十倍速度往生产库里倒垃圾。</p>
+  </article></main></noscript></div>
+  </body>
+</html>

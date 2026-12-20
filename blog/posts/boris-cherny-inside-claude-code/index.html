@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Boris Cherny 拆解 Claude Code：为六个月后的模型搭最薄的壳 — 刘安宇</title>
+    <meta name="description" content="Claude Code 创始人、前 Meta Principal Engineer 做客 YC，摊开了把 Anthropic 内部工程师人均产出拉高 150% 的幕后心法：《苦涩的教训》、反提示词膨胀的消融纪律，以及顺着“潜在需求”30 分钟写出 Plan Mode 的故事。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/boris-cherny-inside-claude-code/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Boris Cherny 拆解 Claude Code：为六个月后的模型搭最薄的壳 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/boris-cherny-inside-claude-code/">
+    <meta property="og:description" content="Claude Code 创始人、前 Meta Principal Engineer 做客 YC，摊开了把 Anthropic 内部工程师人均产出拉高 150% 的幕后心法：《苦涩的教训》、反提示词膨胀的消融纪律，以及顺着“潜在需求”30 分钟写出 Plan Mode 的故事。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/covers/boris-cherny-inside-claude-code.webp">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-CZTZd4Pr.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-CiKHjsCl.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-CttUf_8k.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>Boris Cherny 拆解 Claude Code：为六个月后的模型搭最薄的壳</h1><p>刘安宇 · 2026.02.17</p>
+    <p>Claude Code 创始人、前 Meta Principal Engineer 做客 YC，摊开了把 Anthropic 内部工程师人均产出拉高 150% 的幕后心法：《苦涩的教训》、反提示词膨胀的消融纪律，以及顺着“潜在需求”30 分钟写出 Plan Mode 的故事。</p><p>Claude Code 最初压根不在 Anthropic 的产品路线图里，它只是 Boris Cherny 为了摸清自家 API 和工具调用能力，随手写的一个命令行小玩具。短短一年多，这个极简终端工具把 Anthropic 内部工程师的人均产出拉高了约 150%，还反向重塑了整个 AI 编程产品的形态。这场 50 分钟的 YC 对谈密度极高，Boris 毫无保留地摊开了团队墙上的核心信条——《苦涩的教训》、顺应“潜在需求”做减法，以及为什么你今天给 Agent 写的复杂规则，半年后全都会变成拖后腿的废代码。</p>
+    <a href="https://www.youtube.com/watch?v=PQU9o_5rHC4">Inside Claude Code With Its Creator Boris Cherny</a>
+    <h2>一、意外诞生的命令行玩具，为什么赢过了厚重的 IDE 改造</h2><p>现在回头看 Claude Code 的影响力，很容易以为它是 Anthropic 憋了很久的战略级大招。Boris 笑着拆穿了这个想象：它最初压根没有产品路线图，也没有产品经理写 PRD，只是他刚加入 Anthropic、为了亲手摸透自家 API 和工具调用（tool use）到底有多顺手，随手写的一个命令行小脚本。</p><p>结果这个简陋的终端工具丢进内部之后，根本没人做全员宣讲，口碑像野火一样在工程师之间传开了。第一周大家拿它跑 Git 查提交历史、写一次性的日志解析脚本；第二周就开始让它顺着报错堆栈改代码、补单元测试、修 CI 流水线。团队顺势做出了一个在当时看起来非常“反商业直觉”的决定：不去分叉 VS Code 魔改编辑器，也不去堆砌炫目的侧边栏按钮，而是老老实实留在开发者最熟悉的终端里，让模型直接读文件、改代码、跑 Shell 命令、看报错再自己修。</p><p>这背后的产品形态差异其实极其深刻。IDE 插件天然绑定在“人敲代码、AI 在旁边补全”的副驾驶交互里，人的视线永远卡在当前打开的那两个标签页上；而终端天生是一个面向“端到端任务闭环”的操作系统界面——不管你用的是 Vim、VS Code、JetBrains 还是远程 SSH 连在 Linux 服务器上，终端都能无摩擦接入，而且模型能直接调用仓库里已经存在了十年的构建脚本、数据库迁移工具和集成测试命令，完全不用为每家公司重新适配 UI。</p><p>更反直觉的是，过去一年多里，Claude Code 的代码库被推倒重来、大幅重写过好几次。传统软件越写越厚、模块越叠越多，他们每次重写的核心动作几乎都是在“删代码”——把那些为了迁就旧模型而加的兜底逻辑整段砍掉，让终端循环保持极度轻薄，好跟上底层模型变聪明的速度。</p><h2>二、为“六个月后的模型”做产品，把脚手架当成临时耗材</h2><p>在 Claude Code 团队的办公室墙上，裱着强化学习先驱 Rich Sutton 的经典文章《The Bitter Lesson（苦涩的教训）》。这篇文章在 AI 领域流传极广，核心警句只有一句：永远别和算力扩展、通用方法对赌，人类凭直觉硬编码出来的复杂启发式规则，短期看能涨几个点，放到三年尺度上全都会被更强的通用模型碾得粉碎。</p><p>Boris 给所有 AI 创业者和工程团队的建议因此极其锋利：不要为今天的模型做产品，要为六个月后的模型做产品。今天你为了防止模型在某一步犯蠢，花三周写了一套精密的有限状态机、关键词路由器、定制 JSON 修复器和人工兜底分支；等到半年后新一代基座模型发版，这些曾经帮你顶住线上故障的“护城河”会瞬间反噬——它们不仅拖慢团队迭代，还会把原本已经能一步到位的强模型死死锁在旧轨道里，轻装上阵的后来者直接裸奔就能把你甩在身后。</p><p>拿 2024—2025 年间一大批多节点编排框架的兴衰做对照，就能看懂这条铁律的残酷之处。早期为了弥补模型长链路规划能力弱，业内流行把一次写代码硬拆成“分析节点 → 检索节点 → 规划节点 → 编码节点 → 评审节点”五段式流水线，每个节点之间还得靠手工拼装的摘要协议传话；结果前沿模型一补齐原生工具调用与长上下文推理，这种人为切碎上下文的流水线反而成了信息失真的重灾区。</p><p>Claude Code 团队内部的共识因此非常干脆：模型之外的所有代码，本质上全都是“脚手架（scaffolding）”，天生就是临时耗材。写下去的那一刻就要做好心理准备——下个版本基座一变强，能删就删，绝不留恋。</p><p>工程防呆习惯：给代码里每一段“为了防模型犯蠢而加的补丁”打上过期标记。每次切到新一代基座模型，第一件事是把旧补丁关掉重跑评测，看看新模型是不是已经能直接裸奔过关。</p><h2>三、反提示词膨胀：每一行指令都必须靠“消融实验”赚到位置</h2><p>很多团队用 AI 编程越用越迟钝，点开他们项目根目录的 `CLAUDE.md` 或系统提示词，常常能看到洋洋洒洒三五百行“军规”：既有半年前旧模型踩过的坑，也有每个程序员各加一句的“以防万一”，甚至还混着前后互相矛盾的格式要求。Boris 分享了团队在内部实战里交过的学费：随着模型迭代，这种只加不减的规则堆砌并不会让 Agent 更听话，反而会机械地稀释注意力权重，把原本灵光的模型捆得畏手畏脚。</p><p>从 Transformer 注意力机制看，系统提示词里的每一条规则都不是免费的。你多塞五十条低频边缘提醒，模型在每一步推理和工具选择时就得多分配注意力去核对这些约束，结果真正关键的架构红线反而被淹没在文字噪音里。更糟的是，旧版本为了纠偏写的“千万不要用 X 写法”，到了新版本可能正好把最干净的标准解给封死了。</p><p>他们摸索出了一套非常硬核的“消融纪律（ablation discipline）”——先删后建。你写进配置文件的每一行字，在每次对话运行时都会被模型完整读一遍、实打实吃掉上下文预算。定期把大段旧提示词直接清空，观察模型裸跑的结果，往往会惊喜地发现表现不仅没掉，还变得更利落了。只有当某条指令删掉后，模型真的连续踩进同一个具体坑里，它才算凭实力挣到了留在文件里的位置。</p><p>写指令的抽象层级也要跟着往上提。Boris 明确反对把提示词写成教小学生过马路式的保姆剧本（“第一步读 A，第二步改 B，第三步跑 C”）。更稳的写法是只交代高一层的三件事：任务目标是什么（task）、绝对不能碰的红线在哪（guardrails）、以及怎么用客观方式验证算做完（exit criteria）。</p><pre><code># Good CLAUDE.md / Agent Spec (High-Signal, Low-Bloat)
+
+## Task
+Fix the flaky checkout retry race condition without changing public API types.
+
+## Guardrails
+- Do NOT modify database migration files or billing webhook signatures.
+- Keep diffs scoped to src/checkout/ and tests/checkout/.
+
+## Exit Criteria
+- `npm test -- checkout` passes 10 consecutive runs.
+- `npm run typecheck` exits with code 0.</code></pre><h2>四、顺应“潜在需求”：好功能是被用户逼出来的，不是画出来的</h2><p>聊到产品设计，Boris 反复强调一个词——潜在需求（latent demand）。在他看来，大多数失败的 AI 产品死在同一个执念上：团队坐在会议室里幻想一种“未来人类应该这样工作”的炫酷范式，然后花半年去教育用户改变习惯；而最省力、也命中率最高的方法，是盯着真实用户现在正在笨拙地绕路干什么，顺手把那条已经被踩出来的土路修成高速公路。</p><p>Claude Code 里最受欢迎的几个核心功能，几乎全都是这么“长”出来的。最经典的例子是 Plan Mode：当时团队在内部 Slack 频道和 GitHub Issues 里反复看到用户用土办法自保——每次抛一个复杂重构任务之前，大家都会在输入框里先叮嘱一句“千万别直接改代码，先给我列个修改方案，等我点头再动手！”看到这么多人都在重复同一句人工护栏，Boris 在一个周日晚上花了 30 分钟把 Plan Mode 写了出来，把“只读探索与方案评审”和“动手写入文件”拆成清晰的两阶段状态，周一早上直接发版上线，瞬间成了日活最高的功能之一。</p><p>`CLAUDE.md`、斜杠命令（slash commands）和桌面端形态的演进也是同一个剧本。早先工程师本来就会在仓库根目录手写一份 Markdown 备忘录，每次开新对话手动复制贴给模型，团队只是顺势把这个民间习惯收编成了自动加载的标准约定；后来他们更是惊讶地发现，连公司里的设计师、财务和运营人员都在硬着头皮啃命令行、拿 Claude Code 整理表格和批量改素材，这才顺理成章催生出面向非技术岗位的桌面端协作界面（Claude Cowork）。</p><h2>五、150% 的内部效率跃升与工程师角色的“通才化”</h2><p>数字最能说明这种极简哲学到底有没有用。Boris 在访谈里透露，全面铺开 Claude Code 之后，Anthropic 内部工程师的人均产出提升了大约 150%，公司内部绝大多数新写的代码已经由 AI 辅助甚至直接生成，很多常规功能开发和修 Bug 的 PR 从构想到合入主干的速度被压缩到了以小时计。</p><p>当敲代码、写样板、翻冷门 API 文档和补单测的边际成本暴跌，软件工程团队沿用了二十年的分工边界开始剧烈融化。过去大厂习惯把人按前端、后端、移动端、数据工程、QA 测试切得极细，每跨一个边界就要开评审会、排期、写接口文档、等排期联调；现在单个工程师手握强模型，能够顺畅地从产品定义一路打通到数据建模、前后端实现、自动化测试和线上灰度验证。团队越来越看重能端到端扛起交付结果的通才型构建者（generalist builders）。</p><p>代码评审（Code Review）的重点也跟着彻底变了样。过去资深工程师看 PR，一半精力花在挑变量命名、抓空指针、提醒少写了边界单测；现在这些机械检查全部交给 Agent 和自动化流水线在提交前就消化掉，人类审查者把全部精力集中在真正要命的地方——状态机有没有隐蔽死锁、权限边界有没有漏口子、这个改动和产品长期架构是不是顺路。高阶玩家的工作节奏也变成了“多线并行”：把大任务拆成互不冲突的切片，同时派出多个子 Agent 干活，自己则退后一步专心写透规格、审核关键 Diff。</p><h2>六、资深工程师最大的包袱，是三个月前的“经验”</h2><p>作为前 Meta Principal Engineer，Boris 对资深程序员的心理摸得一清二楚。他直言不讳地指出：很多工作十年的老兵之所以用不好 AI 编程工具，反倒比不过刚毕业两年的新人，恰恰是因为他们脑子里装着半年甚至三个月前亲手测出来的旧结论——“这玩意儿搞不定跨文件重构”、“它肯定理解不了我们这套复杂状态流”、“写出来的代码肯定有一堆隐蔽 Bug”。</p><p>在传统软件工程里，经验是最值钱的复利资产：你十年前踩过的 TCP 粘包坑、数据库死锁坑，今天照样管用。可大模型能力按季度跃迁，三个月前那次失败评测留下的肌肉记忆，反而会变成最隐蔽的认知牢笼。人一旦带着“它肯定不行”的预设去用工具，下意识就只会把写注释、改变量名、生成正则这类最琐碎的边角料丢给它。结果你永远碰不到它今天真正的能力边界，还会反过来强化自己的偏见：“看吧，果然只能干点杂活。”</p><p>在模型每季度刷新一次上限的环境里，主动“归零重学（unlearning）”已经成了一项硬核工程基本功。每隔一两个月，就得逼自己挑一个直觉上觉得 AI 肯定搞砸的硬骨头——比如跨十几个模块的接口迁移、定位诡异的并发竞态，或者从零搭一套带端到端测试的新服务——认真写好验收标准扔给最新模型跑一次。哪怕真翻车了，你也能精准摸清能力前线到底推进到了哪一寸，而不是活在半年前的旧地图里。</p><h2>七、终端原语干翻 RAG 向量索引：为什么 `grep` + `bash` 比预建索引更抗打</h2><p>在 AI 编程工具的架构路线之争里，Claude Code 做过一个极有胆识的技术押注：坚决不给代码库做云端向量化索引（Vector RAG），而是只给模型最朴素的 Unix 终端原语——`ripgrep`/`grep`、`glob`、文件按行读取、`git log` 和 `bash`。</p><p>这个决定放在早期几乎违背了所有 AI 工程教程的“标准答案”。当时市面上绝大多数 IDE 编程助手，启动第一件事都是把整个代码仓库切片、算 Embedding、上传向量库做语义检索。但一线大型仓库跑起来以后，向量索引的三大硬伤迅速暴露：第一是同步延迟，工程师每天切分支、改代码、合并冲突，向量索引动辄过期，检索回来的常常是半小时前的旧切片；第二是语义检索对代码天生水土不服——你搜一个函数调用链，向量库可能给你召回五段“注释长得像、但逻辑毫无关系”的垃圾代码，漏掉真正定义类型的那个接口文件；第三是企业级安全和合规痛点，把核心私有代码切片上传第三方向量库，很多金融机构和大厂法务直接一票否决。</p><p>反过来，当底层模型足够聪明之后，“智能体自主检索（agentic search）”展现出了惊人的威力。你看看人类资深工程师接手一个陌生百万行代码库是怎么找路的：谁也不会靠“语义相似度”瞎猜，大家都是先 `glob` 看目录骨架，再 `grep` 搜报错字符串或路由入口，顺着调用栈一层层点进定义文件，顺手 `git blame` 看一眼上次为什么这么改。Claude Code 给模型配的正是这套完全一致的侦察工具——无需预处理、永远读取磁盘上最新鲜的源码、不往外传索引碎片，而且随着模型推理变强，它的搜索策略会自动变聪明，完全符合《苦涩的教训》。</p><ul><li>零索引漂移：直接读取当前工作区磁盘和 Git 状态，切分支或改完文件后下一秒即可精准命中</li><li>精确符号追踪：用 `grep` + 路径过滤顺着真实调用栈摸瓜，远比模糊的向量 Top-K 召回更可靠</li><li>天然过安全关：无需把私有代码库切片上传第三方向量数据库，大幅降低企业合规阻力</li></ul><h2>八、并行 Agent 时代的新瓶颈：Git 隔离、权限护栏与自验证闭环</h2><p>当单个工程师不再满足于“一问一答”，而是像 Boris 日常工作那样同时开三到五个 Claude Code 终端标签页并行干活时，瓶颈会立刻从“模型写得够不够快”转移到“工程基础设施扛不扛得住并发”。很多团队第一次尝试多开 Agent，半小时内就会撞上同一场灾难：两个 Agent 同时改了同一个分支的共享文件，互相对覆盖未提交的 Diff，测试跑得一团乱麻，最后人类花两个小时手动解冲突，效率反倒不如自己敲。</p><p>要把并行开发跑顺，三块底座缺一不可。第一是工作区物理隔离——借助 `git worktree` 给每个并行 Agent 分配独立的工作目录和分支，互不踩脚，谁跑通验收谁再合入主干；第二是分层权限护栏（permission ergonomics），如果每跑一条 `ls` 或 `npm test` 都要弹窗等人类敲回车确认，你同时管五个终端就会沦为专职点“允许”的人肉按钮机；正确的做法是把只读查询、本地编译和测试命令加入自动白名单，只对删文件、推远端、改生产配置这类不可逆操作保留强拦截。</p><p>第三、也是决定产出上限的一块，是“确定性自验证闭环”。如果一个任务只让模型“改完代码就停下”，它有很大概率在最后一个小语法错误或样式错位上交差；而一旦你把 `typecheck`、单元测试、Linter 甚至无头浏览器截图检查串进退出条件，模型改完能自己跑一遍、看到报错自己修、修到全绿再喊你来收货。到这一步，软件工程的杠杆就不再取决于你一分钟能敲多少行字符，而取决于你能不能把模糊需求翻译成清晰、可自动验收的工程闭环。</p><p>并行提效三件套：用 `git worktree` 隔离改动现场，用只读/测试白名单消除无意义弹窗，用确定性验收命令让 Agent 自己跑通闭环再汇报。</p>
+    <ul><li>极简终端循环胜过厚重 IDE 外壳：给前沿模型一套干净的底层原语（文件系统、Shell、测试命令），比堆十个定制 UI 面板更能释放自主能力。</li><li>不要为今天的模型做产品，要为六个月后的模型做产品：Claude Code 代码库被大幅重写过好几次，核心动作几乎都是删掉过时的脚手架。</li><li>反提示词膨胀的“消融纪律”：先删后建，每一行写进 `CLAUDE.md` 或系统提示词的指令都吃注意力，只有删掉后模型反复踩同一个坑，它才配加回来。</li><li>别写保姆级“1-2-3”分步剧本，改写更高层的三要素：任务目标（task）、硬性护栏（guardrails）和可验证的完成标准（exit criteria）。</li><li>顺应“潜在需求”做减法：看到用户在 Slack 和 Issues 里反复叮嘱模型“先出方案别改代码”，Boris 周日晚上 30 分钟写出 Plan Mode，周一早上就上线。</li><li>资深工程师最大的包袱是三个月前的旧经验：每隔一两个月必须主动“归零重学”，把之前觉得 AI 搞不定的硬骨头重新拿出来测一遍。</li></ul><p>Boris Cherny 这场访谈最解气的地方，是它一针扎破了“几十页提示词秘籍”和“七八层套娃工作流”的炫技泡沫。很多开发者花了大把时间去背模板、画复杂的节点编排图，结果新模型一发版，别人一句大白话加上一条清晰的测试命令，跑出来的代码比你精调两周还稳。
+
+对普通程序员和独立创作者来说，这是一个非常利好的信号：竞争门槛正在往“会提好问题、懂真实需求、敢动手删冗余”这边挪。不管你是写代码还是做内容，今天就可以给自己的工具链做一次大扫除——删掉那些过时的冗长规则，把精力集中到两件永远不过时的事情上：一是盯着真实用户（包括你自己）在哪些地方反复绕弯子，二是把每一项任务的验收标准定得清清楚楚。</p>
+  </article></main></noscript></div>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Bill Dally 对谈 Jeff Dean（GTC 2026）：当数据中心九成电力流向推理，AI 的真正硬仗才刚开始 — 刘安宇</title>
+    <meta name="description" content="在 GTC 2026 编号 S82167 的六十分钟炉边对谈里，NVIDIA 首席科学家 Bill Dally 与 Google DeepMind 首席科学家 Jeff Dean 罕见同台，联手把 2026–2030 年的底层考题摊在了桌面：推理已吃下数据中心约九成电力、真正卡脖子的不是算力峰值而是显存带宽与数据搬运时延、传统软件与编译器必须为机器速度彻底重写，而自动化神经架构搜索正让 AI 开始参与研发下一代自己。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/bill-dally-jeff-dean-gtc-2026-next-frontier/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bill Dally 对谈 Jeff Dean（GTC 2026）：当数据中心九成电力流向推理，AI 的真正硬仗才刚开始 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/bill-dally-jeff-dean-gtc-2026-next-frontier/">
+    <meta property="og:description" content="在 GTC 2026 编号 S82167 的六十分钟炉边对谈里，NVIDIA 首席科学家 Bill Dally 与 Google DeepMind 首席科学家 Jeff Dean 罕见同台，联手把 2026–2030 年的底层考题摊在了桌面：推理已吃下数据中心约九成电力、真正卡脖子的不是算力峰值而是显存带宽与数据搬运时延、传统软件与编译器必须为机器速度彻底重写，而自动化神经架构搜索正让 AI 开始参与研发下一代自己。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/covers/bill-dally-jeff-dean-gtc-2026-next-frontier.webp">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-CZTZd4Pr.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-CiKHjsCl.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-CttUf_8k.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>Bill Dally 对谈 Jeff Dean（GTC 2026）：当数据中心九成电力流向推理，AI 的真正硬仗才刚开始</h1><p>刘安宇 · 2026.03.18</p>
+    <p>在 GTC 2026 编号 S82167 的六十分钟炉边对谈里，NVIDIA 首席科学家 Bill Dally 与 Google DeepMind 首席科学家 Jeff Dean 罕见同台，联手把 2026–2030 年的底层考题摊在了桌面：推理已吃下数据中心约九成电力、真正卡脖子的不是算力峰值而是显存带宽与数据搬运时延、传统软件与编译器必须为机器速度彻底重写，而自动化神经架构搜索正让 AI 开始参与研发下一代自己。</p><p>如果整个计算机工业只能选出两张最权威的“系统大脑”来复盘 AI 的下一个四年，恐怕没有比 Bill Dally 与 Jeff Dean 更具分量的组合了。2026 年 3 月在圣何塞举办的 NVIDIA GTC 2026 上（场次 S82167），两位首席科学家放下厂商竞争立场，展开了一场长达一小时、含金量极高的工程对话。Dally 在开篇就抛出一记震撼行业的数据锚点：随着智能体循环与多步深度推理成为常态，推理（Inference）已经彻底接管舞台，“数据中心里轻轻松松就有九成电力正在流向推理”。当重心从一次性训练转向永不停歇的推理后，核心瓶颈也从单纯堆积浮点算力（FLOPs），彻底切换成了显存带宽、片上通信与数据搬运时延。Jeff Dean 则从算法与软件层给出呼应：未来面向数学、编程等可验证奖励环境的主动学习与环境交互，将持续重塑模型训练范式；同时编译器、数据库和商业软件都必须为“机器速度”的自主智能体彻底重写；而结合自然语言搜索空间定义的神经架构搜索（NAS），正把 AI 变成加速自身硬件与算法研发的超级放大器。</p>
+    <a href="https://www.youtube.com/watch?v=DqMIYc-keBQ">Advancing to AI&#39;s Next Frontier: Insights From Jeff Dean and Bill Dally</a>
+    <h2>历史性拐点：推理吃掉九成电力，彻底改写算力账本</h2><p>很长一段时间里，科技新闻衡量一家 AI 厂商实力的唯一尺子，是“你们最新那轮预训练用了几万张卡、跑了几个月”。但在这场 GTC 2026 的炉边对谈里，NVIDIA 首席科学家 Bill Dally 毫不留情地宣告了那个旧时代的结束。他直言不讳地指出，推理今天已经成为数据中心“真正的主业”（THE job），随着全球用户规模与自主推理循环急剧放大，数据中心里轻轻松松就有大约 90% 的电力正在消耗在推理负载上。</p><p>为什么比例会倾斜得如此悬殊？核心推手是“测试时计算”（Test-time Compute）与智能体工作流的普及。早年的对话模型收到一句提问，吐出三百个字就结束任务；而 2026 年的一个编程或科研智能体，背后可能连续运转几十轮思维链、并行探索多条候选解、调用编译器跑单元测试、发现报错再自我修复重写。一次用户点击背后触发的推理算力，可能是三年前简单问答的上百倍乃至上千倍。</p><p>当电表 90% 的指针都指向推理时，整个芯片行业的优化目标也随之彻底翻转。训练可以容忍更高的批处理延迟，只要几周后的总吞吐量最大即可；而推理——尤其是需要与人类或外部系统实时交互的智能体推理——既要极高的每秒每瓦特能效，又要在极低批大小下保持闪电般的响应速度。谁能把推理的单位能量成本再压低一个数量级，谁就掌握了下一轮 AI 渗透率的定价权。</p><h2>瓶颈迁移：真正的敌人不是浮点算力，而是搬运数据的物理代价</h2><p>两位首席科学家在硬件层最默契的共识，是毫不犹豫地把聚光灯从“峰值浮点算力”（FLOPs）挪开了。今天把成千上万个乘法累加单元塞进硅片已经不是最难的事；真正把系统设计师逼到墙角的，是如何把动辄数百 GB 的模型权重、百万长度上下文缓存以及中间激活状态，用足够快的速度和足够低的能耗，搬运到计算单元嘴边。</p><p>Bill Dally 长期以来都在计算机体系结构课堂上反复强调一条冰冷的物理铁律：在现代先进工艺下，执行一次低精度浮点乘法消耗的能量，远远小于从片外高带宽显存（HBM）搬运这几个比特过来的能量。因此，面对 2026–2030 年超低时延推理的严苛要求，真正的突破战场已经转向新型存储介质、三维堆叠近存计算、超高速片上与片间互连光通信，以及能够尽可能把热点权重锁在片上 SRAM 中的精巧架构。</p><p>这也解释了为什么无论 NVIDIA 的 NVLink 互连拓扑与极低精度张量核，还是 Google 历经数代打磨的 TPU 片间直连网格，殊途同归地都在和“字节移动距离”死磕。未来的芯片竞赛，说穿了是一场把数据搬运里程从几毫米压缩到几微米、从铜线换成光波的物理战役。</p><p>体系结构第一性原理：当推理消耗了 90% 的电力，算力密度早已不再是唯一KPI；每搬运一个字节的能耗、片间通信时延与存算贴合度，才是决定 2030 年系统胜负的硬指标。</p><h2>训练范式跃迁：从静态吞网页到“可验证奖励”的主动学习</h2><p>如果推理侧正在重写硬件，那么算法侧正在发生同样剧烈的换血。Jeff Dean 与 Bill Dally 探讨了模型如何摆脱对静态互联网预训练语料的单一依赖，迈向“主动训练”（Active Training）与持续环境交互的新周期。过去大家总是焦虑人类高质量文本语料终有被“榨干”的一天，但真实世界里最好的老师往往不是旧网页，而是客观可验证的反馈信号。</p><p>在数学证明、软件工程、硬件设计与形式化逻辑这些高价值领域，答案的对错不需要靠昂贵的人类主观打分员去猜——编译器跑得过跑不过、单元测试通不通过、定理证明器能不能校验通过、物理仿真会不会违背守恒定律，都是冷冰冰且无限可复用的“可验证奖励”（Verifiable Rewards）。模型可以在沙盒环境里主动发起数百万次实验，踩坑、修正、再探索，从交互中凭空炼出远超互联网平均人类水平的新知识。</p><p>把这一条和前半场的“推理占九成电力”拼在一起，你会立刻看懂背后隐秘的正反馈飞轮：模型在主动训练中学会的正是越来越复杂的推理与工具使用能力，而这些能力部署到线上后，又会在真实任务里消耗更多推理电力并产生更高质量的交互边界案例，反哺下一代训练循环。</p><h2>工具与软件大重写：别再让喷气式智能体在泥巴路上滑行</h2><p>对软件工程师而言，Jeff Dean 在这场对谈里最发人深省的一段判断，是关于“工具层重构”的紧迫警告。他指出，今天我们习以为常的绝大部分软件工具——无论是编译器、调试器、构建系统，还是各类企业级业务应用与管理后台——过去几十年都是严格按照人类的生理极限设计的：按钮要够大方便鼠标点击、日志要精简折叠免得人眼花缭乱、接口要迁就人类每分钟打六十个字的节奏。</p><p>但当一线干活的主力开始切换为以“机器速度”运转的自主智能体时，这套旧界面和旧工具链立刻变成了巨大的摩擦阻力。智能体可以在一秒内并行查阅数百个函数调用栈，却被冗长缓慢的图形界面、不透明的状态报错或缺少确定性 API 的老旧 ERP 拖慢脚步。它们不需要花哨的渐变按钮，需要的是高语义密度、结构化、支持快速回滚、能暴露精确编译器中间状态与性能剖析指标的“机器原生接口”。</p><p>这一洞察其实揭开了未来几年软件产业最大的一波重构红利。与其急着在旧软件外面套一层脆弱的“AI 副驾驶聊天框”，真正敏锐的团队会回头从地基重做编译器、CI/CD 流水线、数据分析引擎乃至商业 SaaS——让机器智能体成为一等公民用户，把过去受限于人类注意力的繁琐优化彻底释放出来。</p><h2>自然语言驱动的神经架构搜索：AI 开始当自己的“超级研究员”</h2><p>聊到“AI 什么时候能自己设计下一代 AI”这个激动人心的话题时，Jeff Dean 没有陷入玄学吹捧，而是把目光落回到一项他深耕多年的务实技术上——神经架构搜索（Neural Architecture Search, NAS），以及它在大语言模型时代的全新形态。</p><p>过去做架构搜索非常死板，工程师必须手工写死极其狭窄的拓扑规则，再用海量的试错算力盲目枚举，不仅费钱，而且很难跳出人类既有的思维框架。但在今天的智能体时代，研究员可以直接用自然语言定义高层次的搜索空间与优化目标——比如“帮我探索一种全新的知识蒸馏算法”，或者“检查网络里有哪些未被充分利用的中间信息流并提出改进方案”。随后自动化系统就能自己编写候选实验代码、提交训练任务、读取曲线并迭代下一轮假设。</p><p>Jeff Dean 对这种人机协作的定位极其克制却又充满力量：它未必意味着一夜之间人类科学家就会全部下岗，但它正在成为人类研究生产力的指数级放大器。一个顶尖研究员过去一个季度只能手动验证三五个大胆念头，借助自动化实验管线或许能在一周内跑通上百组严格对照实验，把原本受限于“手速和睡眠时间”的科研探索彻底解绑。</p><h2>硬件与算法的双向奔赴：协同设计才是 2030 的唯一通行证</h2><p>整场六十分钟的对谈听到最后，一个强烈的感受是：硅片设计师与机器学习科学家之间曾经横亘着的那道高墙，已经彻底塌掉了。十年前，硬件架构师只需把通用算力按摩尔定律造出来，软件和算法团队自会想办法在上面跑代码；而今天，模型架构师若不懂 HBM 容量墙、通信拓扑与低精度浮点稳定性，设计出的网络根本落不了地；反过来，芯片架构师若看不懂稀疏混合专家、可验证强化学习与长上下文智能体状态，流出来的硅片出厂就会落后一代。</p><p>Bill Dally 与 Jeff Dean 两位分别代表了 GPU 生态与 TPU 生态最高工程水准的掌门人，恰恰用这场毫无火药味、满载物理直觉的对谈，向整个行业示范了什么是最高级别的协同演化：一边把每焦耳电能的推理吞吐逼到物理极限，一边把算法搜索、软件工具和主动学习改造成与机器速度相匹配的全新范式。</p><p>从 2026 年望向 2030 年，AI 的主战场或许再也不会像前几年那样靠一个聊天框惊艳全世界。真正震撼的变革会安静地发生在数据中心的机柜深处、光互连的纤芯里、重新设计的编译器中，以及由自动化实验驱动的下一代模型蓝图上。</p>
+    <ul><li>Bill Dally 指出行业已经越过历史拐点：随着智能体与长程推理爆发，推理已成为压倒性的主负载，消耗数据中心约 90% 的电力。</li><li>超低时延智能体时代，最硬的工程瓶颈不再是纸面浮点算力（FLOPs），而是显存带宽、片上互连与跨芯片搬运数据的能耗与时延。</li><li>模型训练范式正从静态互联网文本预训练，迈向依托数学、编程等可验证奖励（Verifiable Rewards）的主动训练与环境交互学习。</li><li>Jeff Dean 强调传统软件工具链（编译器、企业应用、界面层）是按人类打字和阅读速度设计的，必须为机器速度运行的 AI 智能体彻底重构。</li><li>新一代神经架构搜索（NAS）允许研究员用自然语言描述搜索空间与优化目标，让 AI 自动化跑实验、发掘新蒸馏算法与未被利用的信息流。</li><li>两位泰斗共识一致：2026–2030 年的突破不再来自“单押硬件”或“单押算法”，而是算法、记忆体架构、互连与编译器深度咬合的协同演化。</li></ul><p>把 Bill Dally 和 Jeff Dean 放在两把椅子上聊天，就像看两位同时经历过超级计算机黄金时代、互联网分布式基建浪潮和深度学习爆发的建筑大师在核对蓝图。没有公关话术，没有拉踩对手，每一句话都直指物理定律。尤其是 Dally 脱口而出的那个“90% 电力用于推理”，几乎一句话就重写了过去三年许多人对算力周期的误判——很多人以为基础模型预训练放缓就意味着算力需求见顶，殊不知真正吃电、吃带宽、吃芯片的庞然大物，是数以亿计每天在后台不停思考、写代码、跑验证、调工具的自主智能体。
+
+而 Jeff Dean 对“传统软件必须为机器速度重写”的提醒，对我们每一个今天正在写产品的开发者来说则是一记更贴身的警钟。我们习以为常的图形菜单、慢吞吞的网页表单、按人类阅读节奏设计的错误提示和编译反馈，在每秒能吞吐成千上万 token 的智能体眼里，无异于让一架喷气式飞机在泥巴土路上滑行。未来五年最具爆发力的软件重写机会，也许恰恰藏在这些看起来最古老、最不起眼的工具层里。</p>
+  </article></main></noscript></div>
+  </body>
+</html>
