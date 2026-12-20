@@ -19,14 +19,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
       />
     </noscript>
     <link
@@ -35,12 +35,12 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
     />
     <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
-    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-B1f26vzx.js"></script>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-Dy9sAeHA.js"></script>
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
-    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-GfveCB3m.js">
-    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-BAKtBvoH.css">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-Bg_cKkFn.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-CXQydVp5.css">
   </head>
   <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
     <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
@@ -51,6 +51,6 @@
     <ul><li>NVIDIA 开源 Nemotron 的商业逻辑极其清醒：既是倒逼自研芯片与软件栈进化的实战靶场，也通过繁荣开放生态避免被少数闭源模型商掐住咽喉。</li><li>Nemotron 3 采用混合 Mamba-Transformer MoE 架构，用恒定显存开销的 Mamba-2 化解长文本 KV 缓存爆炸，同时保留稀疏自注意力层完成精准信息路由。</li><li>Super 与 Ultra 等大规格模型直接采用原生 NVFP4（4 位浮点）预训练，结合 Transformer Engine 专用核函数，在守住精度的前提下大幅削减训练与推理成本。</li><li>多 Token 预测（MTP）为模型内置原生投机解码能力，而多教师同策略蒸馏（MOPD）与大规模强化学习让紧凑模型得以高效吸收多领域前沿能力。</li><li>Catanzaro 坦言大型研究机构最难的是对抗“各自发论文”的学术离心力，必须靠强统一的模型主干目标把顶尖大脑拧成一股绳。</li><li>面对安全争论与“奇点”叙事，他坚信透明可审计的开放模型比少数机构独占的黑盒更安全，且对失控奇点论保持务实的工程怀疑。</li></ul><p>在这场近一小时的播客里，Bryan Catanzaro 身上最稀缺的气质是“去神秘化”。当硅谷不少 AI 高管热衷于在访谈里兜售末日寓言、神秘主义对齐黑话或“神明即将降临”的戏剧感时，这位一路从早期 CUDA、DLSS 4 走到大模型底座的工程老兵，始终用一种非常接地气的物理与经济视角看问题：浮点数怎么省出四个比特而不崩梯度，显存带宽在百万上下文里怎么不被 KV 缓存吃光，几百个聪明绝顶的研究员怎么避免把精力浪费在彼此不兼容的玩具论文上。
 
 这也解释了为什么 Nemotron 3 在 2026 年的开源棋局里分量如此特别。开源社区从来不缺参数亮眼的“跑分冠军”，缺的是真正把硬件微架构约束、4 位原生训练稳定配方、混合状态空间与多教师蒸馏全部打通并无私摊开的工业级蓝图。哪怕你一辈子不打算自己预训练基座模型，Catanzaro 拆解的这几条架构权衡，也足以帮你少交无数不必要的推理账单。</p>
-  </article></main></noscript></div>
+  </article></main></noscript></div>
   </body>
 </html>

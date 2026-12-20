@@ -19,14 +19,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
       />
     </noscript>
     <link
@@ -35,12 +35,12 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
     />
     <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
-    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-B1f26vzx.js"></script>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-Dy9sAeHA.js"></script>
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
-    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-GfveCB3m.js">
-    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-BAKtBvoH.css">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-Bg_cKkFn.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-CXQydVp5.css">
   </head>
   <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
     <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
@@ -58,6 +58,6 @@
     <ul><li>一支不含资深 Rust 专家的小团队，在 5 到 6 个月内借力 AI Agent 把承载全量 Claude Token 的 Python 核心单体 API 重写为 Rust，人类负责架构边界与系统设计，模型负责语法细节与样板实现。</li><li>逐行人工 Code Review 在 Agent 时代已成瓶颈：Anthropic 用线上真实“生产影子流量（Shadow Traffic）”同步回放新旧服务并自动比对响应差异，配合 Rust 强类型与借用检查器提供确定性保障。</li><li>人类审查资源向高杠杆处集中：工程师不再通读所有生成代码，而是只深度精审大约 20% 被自动验证器标出行为偏差或涉及核心状态机的高风险代码。</li><li>内部上线基于 Claude 的 PR 风险分类器，针对依赖版本升级、SDK 常规同步、不稳定测试修复等低风险机械改动，直接绕过强制人工审批，大幅削减评审排队。</li><li>AI Agent 已进入线上运维第一线，在生产告警触发时先执行初步日志检索、根因排查与分诊，但生产可用性的最终归属与值班追责 100% 留在人类工程团队身上。</li><li>研发岗位边界迅速消融：产品经理等非传统研发角色已能用 Claude 直接交付真实生产特性，推动前沿实验室把工程招聘从死记硬背算法语法，全面转向系统判断力与验证设计能力。</li></ul><p>Katelyn Lesse 这场访谈最解气的地方，是彻底打破了过去两年关于“AI 写代码只能做玩具原型、上不了高并发核心生产”的刻板偏见。承载全公司每一颗 Claude Token 的核心 Messages API，论流量、论延迟敏感度、论故障代价，都是 Anthropic 心脏里的主动脉。一支不懂 Rust 的小队在半年内把它从 Python 平滑迁进 Rust，靠的绝不是盲目相信模型不会写 Bug，而是把工程重心从“人肉盯代码”彻底改造成了“建确定性验证网”。
 
 这其实给所有团队指明了 2026 年底最值钱的工程升级方向：别再纠结怎么写更花哨的提示词让模型一次写对，先把你的类型系统选硬、把影子流量和回归比对工具搭稳、把灰度回滚做扎实。只要验证闭环足够硬，语言壁垒和人手瓶颈都会瞬间塌方；反过来，如果你的项目连自动化测试和流量回放都没有，盲目引入编码 Agent 只会以十倍速度往生产库里倒垃圾。</p>
-  </article></main></noscript></div>
+  </article></main></noscript></div>
   </body>
 </html>
