@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>每月上万个合并请求，怎么检查？ — 刘安宇</title>
+    <meta name="description" content="在 AI Engineer 的演讲里，Lauren Tan 把代码审查拆成几层。从一条反复出现的评论开始，看哪些判断可以交给机器。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/lauren-tan-code-review/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="每月上万个合并请求，怎么检查？ — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/lauren-tan-code-review/">
+    <meta property="og:description" content="在 AI Engineer 的演讲里，Lauren Tan 把代码审查拆成几层。从一条反复出现的评论开始，看哪些判断可以交给机器。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/lauren-tan-code-review-3.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-CgpWWeTZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-33Gmb0Xd.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-DLlcFonX.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>每月上万个合并请求，怎么检查？</h1><p>刘安宇 · 2026.12.23</p>
+    <p>在 AI Engineer 的演讲里，Lauren Tan 把代码审查拆成几层。从一条反复出现的评论开始，看哪些判断可以交给机器。</p>
+    <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">All Code Is Slop (Except Mine)</a>
+    <h2>把反复写的评论变成规则</h2><p>假设我第三次在评审里写下「页面组件别直接读数据库」。下次再读一遍代码，也许还会漏掉。沿着 Lauren 讲的分层检查思路，先把允许引用的模块写成清单，让静态检查在提交前指出越界的那一行。</p><p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=416s">06:56</a> 观看这一段</p><h2>通过检查，按钮就能用了吗？</h2><p>模块边界守住了，保存按钮却可能只在屏幕上改了数字。给它加一条可复现的操作，编辑、保存、关闭、重新打开。最后一步读出的值才是用户在意的结果。评审者也终于能亲自复现那份证据。</p><p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=580s">09:40</a> 观看这一段</p><h2>读懂那两个数字</h2><p>演讲介绍的是团队每月约 11,000 个合并请求，约 0.5% 被回退。回退率不能直接当作缺陷率，线上问题也可能通过后续补丁修好。我更想追踪下一次出错后，团队能否把复现过程留成一条长期运行的测试。</p><p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=812s">13:32</a> 观看这一段</p>
+    <p>根据原节目公开简介与章节整理。文中的假设场景是我用来理解这段讨论的例子，点击时间可跳到原视频。</p>
+  </article></main></noscript></div>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>土豆姐谈 AI 编程，先别急着自动化 — 刘安宇</title>
+    <meta name="description" content="SpaceXSI 的 Lauren Tan（@poteto）和 Matt Palmer 聊软件工厂。我想用一次博客发布试试她的思路，看看最该省掉的究竟是哪一步。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/lauren-tan-software-factories/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="土豆姐谈 AI 编程，先别急着自动化 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/lauren-tan-software-factories/">
+    <meta property="og:description" content="SpaceXSI 的 Lauren Tan（@poteto）和 Matt Palmer 聊软件工厂。我想用一次博客发布试试她的思路，看看最该省掉的究竟是哪一步。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/lauren-tan-software-factories-1.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-CgpWWeTZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-33Gmb0Xd.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-DLlcFonX.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>土豆姐谈 AI 编程，先别急着自动化</h1><p>刘安宇 · 2026.12.23</p>
+    <p>SpaceXSI 的 Lauren Tan（@poteto）和 Matt Palmer 聊软件工厂。我想用一次博客发布试试她的思路，看看最该省掉的究竟是哪一步。</p>
+    <a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k">Software factories, the future of engineering, and mindset with Lauren Tan</a>
+    <h2>先找出为什么总返工</h2><p>设想每次发文章，都要在手机上挪三次封面。最容易想到的办法是写个脚本，让它自动裁三次。可把最近几张失败的图排开，才发现问题出在桌面和手机共用了一个裁切中心，嘉宾的脸总在边缘。</p><p><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k&amp;t=1133s">18:53</a> 观看这一段</p><h2>怎样才算一张合格的封面</h2><p>聊到界面测试时，Lauren 提到检查一批输入共同满足的条件。放在这里，可以给照片标记一个人物焦点，从窄屏一路试到宽屏，检查焦点有没有跑出画面。至于两位嘉宾相视而笑的那一帧值不值得留，仍然需要人来选。</p><p><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k&amp;t=1944s">32:24</a> 观看这一段</p><h2>让失败留下现场</h2><p>如果发布工具只报「图片检查失败」，下次还得从头猜。我希望它把原图、屏幕宽度和裁切后的预览放在一起。这样看到异常的那一刻，就能决定换一帧、挪焦点，还是修正所有文章共用的版式。</p><p><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k&amp;t=2859s">47:39</a> 观看这一段</p>
+    <p>根据原节目公开简介与章节整理。文中的假设场景是我用来理解这段讨论的例子，点击时间可跳到原视频。</p>
+  </article></main></noscript></div>
+  </body>
+</html>
