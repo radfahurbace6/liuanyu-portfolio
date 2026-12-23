@@ -35,7 +35,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
     />
     <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
-    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BdJUcCK7.js"></script>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-mcnob6Vh.js"></script>
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
@@ -45,10 +45,10 @@
   <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
     <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
     <h1>每月上万个合并请求，怎么检查？</h1><p>刘安宇 · 2026.11.14</p>
-    <p>在 AI Engineer 的演讲里，Lauren Tan 把代码审查拆成几层。从一条反复出现的评论开始，看哪些判断可以交给机器。</p>
+    <p>在 AI Engineer 的演讲里，Lauren Tan 把代码审查拆成几层。从一条反复出现的评论开始，看哪些判断可以交给机器。</p><p>在 AI Engineer 的演讲里，Lauren Tan 给出一组很容易被误读的数字。Grok Bot 团队一个月处理了约 11,000 个合并请求，回退率约为 0.5%。这个数字讲的是整个团队的工作流。要看懂它，得把目光从写代码的速度移到审查现场。架构限制了哪些写法，静态检查拦住了什么，运行中的产品留下了哪些可以复查的证据？本文用一个反复出错的保存按钮，拆开她所说的信任金字塔。</p>
     <a href="https://www.youtube.com/watch?v=O_zcc6Xl12g">All Code Is Slop (Except Mine)</a>
-    <h2>把反复写的评论变成规则</h2><p>假设我第三次在评审里写下「页面组件别直接读数据库」。下次再读一遍代码，也许还会漏掉。沿着 Lauren 讲的分层检查思路，先把允许引用的模块写成清单，让静态检查在提交前指出越界的那一行。</p><p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=416s">06:56</a> 观看这一段</p><h2>通过检查，按钮就能用了吗？</h2><p>模块边界守住了，保存按钮却可能只在屏幕上改了数字。给它加一条可复现的操作，编辑、保存、关闭、重新打开。最后一步读出的值才是用户在意的结果。评审者也终于能亲自复现那份证据。</p><p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=580s">09:40</a> 观看这一段</p><h2>读懂那两个数字</h2><p>演讲介绍的是团队每月约 11,000 个合并请求，约 0.5% 被回退。回退率不能直接当作缺陷率，线上问题也可能通过后续补丁修好。我更想追踪下一次出错后，团队能否把复现过程留成一条长期运行的测试。</p><p><a href="https://www.youtube.com/watch?v=O_zcc6Xl12g&amp;t=812s">13:32</a> 观看这一段</p>
-    <p>根据原节目公开简介与章节整理。文中的假设场景是我用来理解这段讨论的例子，点击时间可跳到原视频。</p>
+    <h2>回退率里看不见的那些故障</h2><p>一项修改合并以后，团队发现问题，可以直接撤回，也可以趁第二天发布时补上一处修正。用户在这两种情况下都可能碰到故障，只有第一种修复方式一定会出现在回退记录里。</p><p>所以，拿 0.5% 直接推算产品的正确率会漏掉很多事情。读演讲里的这组数据时，我还想把请求大小、故障影响范围和恢复所用时间放在旁边。改一行提示语和重写保存逻辑，各自都只占一个合并请求。</p><h2>让最贵的错误尽早暴露</h2><p>Lauren 用 Dune 讲解怎样让架构约束真正生效。拿一个编辑页面来说明，假设界面只能经由统一的保存服务写入数据，权限检查、格式转换和失败重试就有了固定的落脚点。</p><p>下一位开发者如果为了少写两行代码，从页面直接连接数据库，按钮在正常环境下也许照样工作。麻烦要到断网或权限改变时才显出来。明确限制界面能引用的模块，可以在程序运行前就发现这条绕路。</p><h2>一条评审意见，值得写几遍</h2><p>第一次有人在评审里提醒「别从页面直接写数据库」，这条评论传递了经验。第三次出现同样的话，说明团队一直把能重复执行的工作留给了记性最好的人。演讲中关于静态检查的部分，恰好提供了另一种做法。</p><p>规则也需要自己的反例。我会留一个越界引用和一个合法引用，确保前者被拦下，后者照常通过。报错时顺手指出应该调用的保存服务，收到提醒的人才能当场把问题改完。</p><h2>绿色对勾和真正保存之间，还差一次重新打开</h2><p>程序跑起来以后，新的问题才浮现。点下保存，页面上的数字立即变了，右上角也弹出成功提示。用户把标签页关掉，隔天打开，却发现改动全丢了。截一张成功提示的图，很难证明数据真的写了进去。</p><p>顺着 Lauren 讲的运行时验证，我会让测试先写一个从未出现过的值，关闭编辑器，再从一个新会话读回来。评审记录里同时放入写入值和读回值，任何人都能按同样的顺序重做。</p><h2>两个窗口同时保存，谁的结果算数</h2><p>一旦有了并发操作，逐条写测试会越来越吃力。旧窗口在断网后恢复，它迟到的请求能不能覆盖新窗口的修改？要先确定希望产品遵守的规则，才知道哪个结果算错。</p><p>演讲还提到 TLA+ 和 Lean 等形式化工具。以版本冲突为例，可以先把「携带过期版本的请求不能无声覆盖新内容」写成明确的性质，再研究不同的执行顺序。模型里没有描述的行为，仍然要回到真实产品里检查。</p><h2>把有限的计算预算花在什么地方</h2><p>团队愿意把多少推理费用留给验证，是这场演讲里很实际的一问。让代理再生成三份实现，还是请它重现一次断网后的保存冲突？如果这一周最严重的问题都是丢稿，我会先选后者。</p><p>人的评审时间也可以这样安排。把确定无疑的格式问题交给程序，把讨论留给那些会改变用户选择的地方。发生冲突时，保留两个版本、提示合并，还是允许一键覆盖？这里才需要有人替产品作决定。</p>
+    <ul><li>合并请求数量和回退率描述团队活动，不能单独衡量用户遭遇的缺陷。</li><li>同一条评审意见多次出现，就值得为它写一条能解释原因的自动检查。</li><li>涉及用户数据的操作，验收要走完整个写入、关闭、重新读取的过程。</li></ul><p>我会把那份丢失的草稿留在测试库里。下次换模型、换框架，甚至换一批维护者，只要有人再让保存按钮提前报告成功，这个小例子就能提醒大家，当年用户究竟丢了什么。</p>
   </article></main></noscript></div>
   </body>
 </html>

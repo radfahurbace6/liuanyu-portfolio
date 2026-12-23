@@ -35,7 +35,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
     />
     <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
-    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BdJUcCK7.js"></script>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-mcnob6Vh.js"></script>
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
     <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
@@ -45,10 +45,10 @@
   <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
     <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
     <h1>土豆姐谈 AI 编程，先别急着自动化</h1><p>刘安宇 · 2026.12.10</p>
-    <p>SpaceXSI 的 Lauren Tan（@poteto）和 Matt Palmer 聊软件工厂。我想用一次博客发布试试她的思路，看看最该省掉的究竟是哪一步。</p>
+    <p>SpaceXSI 的 Lauren Tan（@poteto）和 Matt Palmer 聊软件工厂。我想用一次博客发布试试她的思路，看看最该省掉的究竟是哪一步。</p><p>在与 Matt Palmer 的长谈里，SpaceXSI 工程师 Lauren Tan（@poteto）从一个很朴素的问题谈起。如果一件事每次都要返工，把它交给机器重复一千次，会让结果变好吗？两人把话题从软件工厂带到界面测试、运行记录和审美判断。我想沿着一次博客发布走一遍，看看一张封面为什么总得重裁、哪些判断能写成检查，以及为什么有些工作即使可以自动完成，我仍愿意亲手做。</p>
     <a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k">Software factories, the future of engineering, and mindset with Lauren Tan</a>
-    <h2>先找出为什么总返工</h2><p>设想每次发文章，都要在手机上挪三次封面。最容易想到的办法是写个脚本，让它自动裁三次。可把最近几张失败的图排开，才发现问题出在桌面和手机共用了一个裁切中心，嘉宾的脸总在边缘。</p><p><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k&amp;t=1133s">18:53</a> 观看这一段</p><h2>怎样才算一张合格的封面</h2><p>聊到界面测试时，Lauren 提到检查一批输入共同满足的条件。放在这里，可以给照片标记一个人物焦点，从窄屏一路试到宽屏，检查焦点有没有跑出画面。至于两位嘉宾相视而笑的那一帧值不值得留，仍然需要人来选。</p><p><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k&amp;t=1944s">32:24</a> 观看这一段</p><h2>让失败留下现场</h2><p>如果发布工具只报「图片检查失败」，下次还得从头猜。我希望它把原图、屏幕宽度和裁切后的预览放在一起。这样看到异常的那一刻，就能决定换一帧、挪焦点，还是修正所有文章共用的版式。</p><p><a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k&amp;t=2859s">47:39</a> 观看这一段</p>
-    <p>根据原节目公开简介与章节整理。文中的假设场景是我用来理解这段讨论的例子，点击时间可跳到原视频。</p>
+    <h2>一张照片为什么总要裁三遍</h2><p>设想每次发文章，编辑都要在手机上挪三次封面。最容易想到的办法是写个脚本，一次出三版，只要点一下最满意的那张。程序写起来并不难，麻烦在于下一篇文章仍然要从三张里挑，每个屏幕尺寸还得重新看。</p><p>把最近几次失败的截图铺开，会发现一个规律。对谈节目常把两个人分放在画面两端，桌面横图到了手机变得更窄，默认居中裁切却把中间空着的桌子留得最完整。</p><h2>先弄清返工替谁解决了问题</h2><p>Lauren 和 Matt 讨论软件工厂时，特别提到把一个坏流程自动化的代价。回到封面，每一次手动拖动都在补一条系统里没有的信息，编辑知道这一期访谈应该看谁，裁图程序却只认识画面的中心。</p><p>比起继续加预设尺寸，我会先让编辑在原图圈出需要保留的区域。单人访谈可以圈住脸和手势，双人对谈则要留出两个人之间的视线。这个决定只做一次，后续尺寸都能沿用。</p><h2>从几张标准截图，到一条始终成立的条件</h2><p>谈到界面验证时，两人提及随机输入与基于性质的测试。习惯上，我会选一部手机、一台平板和一个桌面宽度截图。可布局刚好在两个样本之间换行，问题就从三次检查的缝隙里漏过去了。</p><p>换一种问法，给定任意允许的屏幕宽度，人物区域是否都落在可见范围内？随机生成一些接近换行边界的宽度，再刻意加入特别高、特别宽的原图。程序一旦找到反例，就把那个尺寸记下来。</p><h2>有些失败，正确的处理方式是换一张图</h2><p>假如两位嘉宾相隔太远，要求一张窄图铺满整个区域，又要求两张脸完整保留，这两件事可能无法同时满足。此时让代理反复调整位置，只会消耗更多时间和推理费用。</p><p>我会先算出这张图有没有符合条件的裁切区域。确实无解时，再让编辑选择保留完整画面并在上下留白，或改用另一帧。知道什么时候停止，是这套自动化里最省钱的一步。</p><h2>报错时，把当时的画面也留下来</h2><p>访谈后半段讲到怎样观察一条自动化流程正在做什么。对编辑来说，「图片检查失败」几乎等于从头排查。如果报告能把原图、人物标记、屏幕宽度和最终预览放在同一页，下一步就容易判断得多。</p><p>一篇文章有问题，先看是不是圈错了位置。换了模板以后几十张图同时出错，先去看共用的样式。两种故障在发布页面上长得很像，需要动手修的地方却隔了好几层。</p><h2>那一秒的笑，留给编辑来选</h2><p>两人还花了不少时间谈品味和表达。两张照片都清楚，构图也都符合要求。一张是嘉宾面对镜头完整地说完一句话，另一张是她停了一下，转头看向搭档。哪一张更贴近这次采访，得先读完文章才知道。</p><p>如果文章写的是两人怎样解决分歧，我会留下第二张。等编辑选好瞬间，再让程序检查各端显示。这时自动化节省下来的时间，刚好够人回到访谈里多找几秒钟。</p>
+    <ul><li>频繁返工时，先找出人每次都在补充的那条信息。</li><li>把必须满足的要求写成可重复验证的条件，保存每一个失败样本。</li><li>对无解的输入及时停下，给编辑足够的现场信息来做选择。</li></ul><p>我会用一个很小的标准判断这座「工厂」有没有建好。下一次文章发出去以后，编辑最想和同事聊的，是那一帧为什么值得留下，还是这回又把照片向左挪了多少像素？前一个问题，才值得我们把时间还给它。</p>
   </article></main></noscript></div>
   </body>
 </html>
