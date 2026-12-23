@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>明天会下雨吗？从天气预报读懂 AI 的不确定性 — 刘安宇</title>
+    <meta name="description" content="Hannah Fry 重访 2026 年的研究对谈。我挑了可解释性、不确定性和天气预报三段，试着回答一个小问题，明天的户外活动要不要改期？">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/dec26-deepmind-rewind/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="明天会下雨吗？从天气预报读懂 AI 的不确定性 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/dec26-deepmind-rewind/">
+    <meta property="og:description" content="Hannah Fry 重访 2026 年的研究对谈。我挑了可解释性、不确定性和天气预报三段，试着回答一个小问题，明天的户外活动要不要改期？">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/dec26-deepmind-rewind-1.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BdJUcCK7.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-types-iEZfIahU.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-33Gmb0Xd.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-DLlcFonX.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>明天会下雨吗？从天气预报读懂 AI 的不确定性</h1><p>刘安宇 · 2026.12.17</p>
+    <p>Hannah Fry 重访 2026 年的研究对谈。我挑了可解释性、不确定性和天气预报三段，试着回答一个小问题，明天的户外活动要不要改期？</p>
+    <a href="https://www.youtube.com/watch?v=l3FJZzTTXl0">A look back at AI in 2026 with Hannah Fry</a>
+    <h2>解释听起来很顺的时候</h2><p>Neel Nanda 谈到从模型的推理文字里观察它的局限。拿天气来说，一段写得很流畅的冷暖空气分析，可能让人忘记先问预报针对哪片区域。我的第一步是圈出能在事后核对的部分，地点、时段和雨量。</p><p><a href="https://www.youtube.com/watch?v=l3FJZzTTXl0&amp;t=440s">07:20</a> 观看这一段</p><h2>让七成有机会被检验</h2><p>Zoubin Ghahramani 的片段引出了不确定性。如果某天预报降雨概率七成，结果没下，单看这一天很难判断预报好坏。把同一地区、同一预报时长、报七成的日子放到一起，才看得出实际下雨的比例离七成有多远。</p><p><a href="https://www.youtube.com/watch?v=l3FJZzTTXl0&amp;t=652s">10:52</a> 观看这一段</p><h2>同一份预报，两种安排</h2><p>到 Peter Battaglia 介绍 WeatherNext 时，可以把问题交还给活动组织者。读书会带几把伞就能继续，露天放映却牵涉设备和布线。哪怕双方信任同一份预报，改期的门槛也会不同。真正影响选择的还有判断错一次要付出的代价。</p><p><a href="https://www.youtube.com/watch?v=l3FJZzTTXl0&amp;t=1384s">23:04</a> 观看这一段</p>
+    <p>本文依据节目公开简介、章节或文字记录整理，假设场景为本站举例。点击时间可以跳到原视频。</p>
+  </article></main></noscript></div>
+  </body>
+</html>
