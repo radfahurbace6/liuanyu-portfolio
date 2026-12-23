@@ -1844,6 +1844,33 @@ for(const ev of ['lostpointercapture','pointercancel'])canvas.addEventListener(e
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('dblclick',()=>chooseView(0));
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(-clamp(e.deltaY*(e.deltaMode?15:1),-210,210)*.0125)},{passive:false});
+function applyExternalPreset(cfg,instant=false){
+ if(!cfg||typeof cfg!=='object')return;
+ if(Number.isInteger(cfg.view)&&cfg.view>=0&&cfg.view<views.length){
+  chooseView(cfg.view);
+  if(instant){pose=target.slice();orbit=[0,0,0];motion=[0,0,0];travel=0}
+ }
+ if(typeof cfg.fold==='number'&&Number.isFinite(cfg.fold)){
+  manualFold(cfg.fold);
+  if(instant)angle=goal;
+ }
+ if(typeof cfg.dusk==='boolean'){
+  dusk=cfg.dusk;
+  if(instant)twilight=dusk?1:0;
+  sync();
+ }
+}
+try{
+ const hp=new URLSearchParams(location.hash.slice(1));
+ const iv=hp.has('view')?Number(hp.get('view')):NaN;
+ const ifold=hp.has('fold')?Number(hp.get('fold')):NaN;
+ const idusk=hp.has('dusk')?(hp.get('dusk')==='1'||hp.get('dusk')==='true'):undefined;
+ applyExternalPreset({view:Number.isInteger(iv)?iv:undefined,fold:Number.isFinite(ifold)?ifold:undefined,dusk:idusk},true);
+}catch(e){}
+addEventListener('message',ev=>{
+ if(ev.origin!==location.origin||!ev.data||ev.data.type!=='folded-paris:preset')return;
+ applyExternalPreset(ev.data,false);
+});
 sync();displayFold(goal);start();
 })();
 </script>
