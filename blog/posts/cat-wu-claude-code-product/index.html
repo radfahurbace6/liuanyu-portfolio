@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Cat Wu 拆解 Anthropic 产品团队：当代码不再稀缺，Evals 和品味决定生死 — 刘安宇</title>
+    <meta name="description" content="Claude Code 与 Cowork 产品负责人 Cat Wu 做客 Lenny’s Podcast，拆解了 Anthropic 把发版周期从半年压到按天上线的幕后打法：Research Preview 试水、Evals 顶替 PRD、Just Do Things 文化，以及管理百人 Agent 舰队的未来。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/cat-wu-claude-code-product/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Cat Wu 拆解 Anthropic 产品团队：当代码不再稀缺，Evals 和品味决定生死 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/cat-wu-claude-code-product/">
+    <meta property="og:description" content="Claude Code 与 Cowork 产品负责人 Cat Wu 做客 Lenny’s Podcast，拆解了 Anthropic 把发版周期从半年压到按天上线的幕后打法：Research Preview 试水、Evals 顶替 PRD、Just Do Things 文化，以及管理百人 Agent 舰队的未来。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/cat-wu-claude-code-product-2.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BVus3jZw.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-D1gxGhfs.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-Dn_EKdlM.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>Cat Wu 拆解 Anthropic 产品团队：当代码不再稀缺，Evals 和品味决定生死</h1><p>刘安宇 · 2026.04.23</p>
+    <p>Claude Code 与 Cowork 产品负责人 Cat Wu 做客 Lenny’s Podcast，拆解了 Anthropic 把发版周期从半年压到按天上线的幕后打法：Research Preview 试水、Evals 顶替 PRD、Just Do Things 文化，以及管理百人 Agent 舰队的未来。</p><p>当大多数科技公司还在为一个季度路线图反复拉会、改三十页需求文档时，Anthropic 的 Claude Code 与 Cowork 产品团队已经把发版节奏从早期的六个月一路压到了几周，甚至压缩到了“按天上线”。产品负责人 Cat Wu 在 Lenny’s Podcast 这场 86 分钟的访谈里，彻底拆穿了传统硅谷产品管理在概率型软件面前的失灵：写代码不再是瓶颈，厚重 PRD 和跨部门对齐会全成了阻力，真正顶替 PRD 上岗的是自动化评测集（Evals），而拉开差距的分水岭是极度稀缺的“产品品味”。她还抛出了一个极具冲击力的终局判断：未来知识工作者的核心职责，是同时调度 50 到 100 个自主 Agent 舰队。</p>
+    <a href="https://www.youtube.com/watch?v=PplmzlgE0kg">How Anthropic’s product team moves faster than anyone else | Cat Wu (Head of Product, Claude Code)</a>
+    <h2>一、发版周期从半年压到按天上线：拆掉官僚层，靠高密度自用跑闭环</h2><p>外界看 Anthropic 的产品节奏，总好奇他们是不是靠疯狂加班才把 Claude Code 和 Cowork 的迭代速度拉得这么快。Cat Wu 给出的答案完全不同：发版周期从早期的六个月缩短到几周，再到如今大量改进按天甚至当天上线，靠的核心动作是彻底拆掉大厂习惯性的中间审批链。</p><p>传统软件公司动笔写第一行代码前，往往要先走完立项评审、跨团队排期对齐、设计走查、法务预审等一整套重型流程。那套流程在过去自有其合理性——因为工程师工时极贵，写错方向返工三个月的代价太大，必须靠前置会议尽量把风险压平。但在 Anthropic 内部，Claude Code 已经把实现原型和改代码的成本砸到了地板。与其拉十个人在会议室里对着静态原型图空转争论三周，不如直接花半天把真实功能敲出来，丢进内部环境里跑真活，让手感替嘴皮子做决定。</p><p>支撑这种极速节奏的底座，是极高密度的内部自用（dogfooding）。团队里的产品经理、设计师、研究员甚至运营法务每天都在拿自家工具写代码、理文档、查日志、跑分析。哪条斜杠命令顺不顺手、哪步上下文压缩丢了关键变量、哪次工具调用延迟让人烦躁，当天上午自己踩到坑，下午就能改掉重发，根本不需要等下个季度的用户访谈报告出炉。</p><p>这种工作方式彻底改写了“决策成本”与“试错成本”的比例：当造一个真实可用版本的成本低于开两次对齐会，最理性的组织结构就不再是金字塔式审批，而是让离问题最近的人直接把补丁推上内部通道。</p><h2>二、Research Preview 发射器：先丢进真实世界挨打，再决定加注还是砍掉</h2><p>在基础模型每季度都在刷新能力边界的环境里，传统软件最推崇的“憋大招、打磨到 100% 完美再全量发布”反而成了风险最高的打法。你闭门造车打磨了四个月，补齐了所有边缘弹窗和配置面板，发版那天却发现底层模型一升级，你精心雕琢的一半交互绕路全成了多余的废品。</p><p>Cat Wu 拆解了 Anthropic 频繁打出 **Research Preview（研究预览版）** 标签背后的深意。它绝非一句敷衍了事的法律免责声明，而是一套专门用来卸掉组织心理包袱的发射器。大公司发产品最怕两件事：一是怕被挑刺，为了 1% 的冷门边缘场景硬拖两个月；二是怕背上“只要正式发出去就得永久兼容维护”的历史债，结果每上线一个实验功能都在给团队套新枷锁。</p><p>挂上研究预览标签后，新能力一跑通核心闭环就直接交到最挑剔的重度用户手里挨打，市场信号干净得惊人。如果用户疯狂自发复用，甚至把工具拿去跑团队压根没预料到的野生工作流（比如当年不少人拿 Claude Code 处理本地财报、批量清洗 CSV、整理个人笔记库，直接催生了面向非工程师的 Cowork），团队就立刻调集资源做深做厚；如果发出去石沉大海、留存惨淡，团队也能毫不留情地快速下线，绝不为了沉没成本死扛。对比那些把测试功能藏在封闭内测白名单里磨上半年的大厂，Anthropic 相当于把全球最敏锐的开发者社区直接变成了自己的产品雷达。</p><p>独立构建者可直接照搬的节奏：别闷头做三个月才办发布会。挑出你最核心的一条 Agent 链路，大方挂上 Preview 徽章，本周就交给十个真实种子用户去用，他们踩出来的三个奇葩边界比十张白板流程图都值钱。</p><h2>三、Evals 顶替 PRD 上岗：概率型软件靠散文文档管不住需求</h2><p>确定性软件时代，一份逻辑严密的 PRD（产品需求文档）就能把系统钉死：点哪个按钮跳哪页、字段超长报什么错、状态机怎么流转，白纸黑字写清楚，研发照着实现、测试照着点完就齐活。这套沿用了二十年的产品基本功，一撞上大语言模型立刻全面失灵。</p><p>Cat Wu 把 Anthropic 产品团队的日常铁律总结得很干脆：**Evals are the new PRDs（评测集就是新一代需求文档）**。在概率驱动的 AI 系统里，你在文档里写再多“回答要专业、简洁、不乱改无关代码、遇到歧义先确认”这类漂亮散文，研发拿到手也根本没法做量化验收。真正管用的产品规格书，是一套涵盖典型真实场景和高频翻车案例的结构化评测集。</p><p>落到工程实践上，一套真正好用的 Eval 通常分三层咬合：底层是确定性代码校验（改完代码能不能过编译、单测通不通、工具参数 Schema 合不合法）；中层是带清晰评分细则的裁判模型（检查修改有没有顺手删掉注释、有没有绕开根因打补丁）；顶层则是产品经理与核心用户的定期人工盲测（vibe check），用来捕捉自动化指标漏掉的交互笨拙感。</p><p>当你把五十个最让用户头疼的真实输入、对应的黄金标准答案以及明确扣分项做成自动化 Eval，整个团队的协作语言瞬间就变了。模型换一次权重、改一行系统提示词或者换一种上下文截断策略，跑一遍评测集立刻就能看清通过率涨了几个点、哪类边界 Case 发生了退化。Evals 成了产品与研发之间最硬的“行为强制函数（behavioral forcing function）”，彻底终结了“我体感上觉得这版变蠢了”的无休止扯皮。</p><ul><li>把写三十页散文 PRD 的时间砍掉八成，改建一份 30 到 50 条真实刁钻用例的 Eval 表格</li><li>每条用例明确写清三列：真实输入上下文、期望达成的核心产出、绝对不能触碰的翻车红线</li><li>将确定性脚本校验（编译/单测）与评分细则裁判结合，别把所有验收都丢给模糊主观打分</li><li>换模型、改提示词、删减脚手架前先跑一遍 Eval，用客观分数拍板而不靠个人体感</li></ul><h2>四、“Just Do Things”与角色融化：写代码变便宜后，产品品味成了硬通货</h2><p>聊到 Anthropic 内部最鲜明的团队气质，Cat Wu 只用了三个英文词——**Just Do Things（直接动手干）**。在高速运转的 AI 原生组织里，过去那套界限分明的岗位说明书某种程度上已经成了虚构条框（“jobs are a fiction”）。你不需要写一份工单排期去等别的部门施舍研发工时，只要看清了用户痛点和系统约束，不管是产品经理、设计师还是研究员，直接拉起 Claude Code 就能在半天内敲出可运行的原型。</p><p>当代码产出不再是稀缺资源，产品团队内部真正的瓶颈立刻发生了剧烈位移：难点从“怎么把功能造出来”，彻底移向了“到底该做什么、不该做什么”。界面上多加三个配置开关很容易，十分钟就能写完；可真正难的是克制住堆砌功能的冲动，在一百种花哨可能性里一眼挑出直击痛点、极度顺手的那条极简路径。这种很难写成 SOP 的**产品品味（product taste）**，成了拉开十倍差距的分水岭。</p><p>这也直接改写了科技公司的人才筛选标准：靠“画甘特图、传话协调、写漂亮周报”证明存在感的传统中层传话筒正在快速贬值。团队真正在抢的，是既懂用户真实场景、又愿意钻进底层工具和提示词细节里动手验证、发现走偏立刻调头的高能动性（high-agency）个体。在 Anthropic 内部，一位产品经理上午提出一个交互假设，中午就自己拉起分支跑通 Demo，下午直接把 PR 丢给工程师评审——角色边界融化之后，信息在传话筒里损耗的那 70% 瞬间回到了产品本身。</p><h2>五、为什么是命令行与 Cowork：做“轻脚手架”，把主权留给模型和文件系统</h2><p>回头看编程工具赛道的路线分化，Claude Code 当初的形态选择显得极度反直觉。当市面上多数玩家都在花大力气魔改 VS Code 源码、往编辑器里塞满侧边栏和自定义按钮时，Anthropic 却交出了一个朴素到近乎简陋的终端命令行工具（CLI）。</p><p>这套“极简轻脚手架（thin harness）”的背后藏着极深的产品判断。重型图形界面和拖拽式流程图编排器，本质上是在用写死的人类逻辑替模型做决策——先走 A 节点、再调 B 检索、最后进 C 模板。模型还笨的时候，这种硬编排能兜住下限；可一旦基座模型学会自主检索代码、组合 shell 命令、自己看报错查文档，厚重脚手架反而成了捆住模型手脚的绳索，每次换代还得推倒重写。</p><p>把 Claude Code 直接放进终端，等于给了模型最原生、最通用、经过四十年工程演进的操作台：文件系统、Git、Bash、编译器和现有测试脚本全都在手边，不用额外造一套专有插件生态，模型就能无缝接入任何一家公司的遗留仓库。而随后推出的 **Cowork**，本质上是把同一套“强模型 + 本地工作区 + 自主工具循环”的底层哲学，平移给了不碰终端的金融、法务、运营和研究团队——让他们也能像工程师把仓库交给 Claude Code 一样，把一整桌文档、表格和资料夹交给 Agent 去整理、核对与交付。</p><p>这也给所有 AI 应用创业者提了一个醒：真正抗模型迭代的组件，往往是权限网关、本地沙盒、清晰的文件 Diff 视图和跨工具连接器这类“环境底座”，而不是替模型提前画死的十步固定向导。</p><h2>六、为下一代模型搭骨架：故意去造今天“刚好勉强跑通”的产品</h2><p>很多团队做 AI 产品总喜欢追求“稳妥”——挑当前模型已经能做到 99% 稳定的简单场景，比如单段文案润色、固定格式摘要或单文件问答，套一层精致 UI 推向市场。Cat Wu 却点破了这种思路的隐蔽陷阱：如果你的产品在今天的基座模型上已经严丝合缝、毫不费力，那它大概率做保守了，不出两个季度就会被底层通用对话框直接吞掉。</p><p>Anthropic 产品团队更习惯反着来，刻意把目光盯在**今天模型刚刚摸到可用门槛、偶尔还会掉链子**的边缘地带——比如跨越几十个文件的架构重构、持续半小时的自主排障，或者跨多份财报与合同的端到端交叉核验。哪怕第一版跑起来略显吃力、需要用户偶尔扶一把，只要交互骨架、上下文喂料方式和验证闭环搭对了，几个月后下一代更强的模型一发布，整个产品连代码都不用大改，就能瞬间吃满底层智商跃升带来的体验爆发。</p><p>这种踩节拍的打法，要求产品团队和底层研究团队挨得极近，提前摸清未来几个季度模型在长程规划、工具调用和自主纠错上的斜率。很多外部团队之所以反复被基座升级“背刺”，是因为他们花三个月写的全是用来弥补旧模型智商短板的复杂胶水代码；而 Anthropic 团队刻意把工程精力花在那些模型越强、价值越大的持久原语上。对外部创业者而言，检验项目护城河也有一把极其锋利的尺子：如果明天底层模型智商翻倍、价格减半，你的产品会瞬间变强十倍，还是会瞬间变得多余？</p><h2>七、权限边界、信任阶梯与“放手不失控”的交互设计</h2><p>当产品从“只吐文字的聊天框”变成“真能在你电脑上跑终端命令、改本地文件、发网络请求的 Agent”时，用户体验的本质就彻底变了——它不再是排版好不好看，而是**信任工程（trust engineering）**。</p><p>如果权限管得太死，Agent 每读一个文件、每跑一次测试都要弹窗让人类点一次“允许”，用户点十分钟就会彻底失去耐心，把工具关掉自己写；反过来，如果上来就不分青红皂白给全盘最高权限，Agent 只要在一次路径拼接里犯了迷糊，误删数据库或强推坏代码，用户一次惊吓就会永远拉黑这款产品。</p><p>Claude Code 与 Cowork 在产品打磨里花掉大量心血的，正是这条循序渐进的**信任阶梯**：把只读探索类操作默认放行，把写文件、跑编译归入可一键批准的工作区白名单，把删文件、改系统配置、对外发请求严格卡在显式确认门前；同时让每一步工具调用都留下清晰可读的 Diff 与执行轨迹，配合随时可中断、可回滚的逃生舱。</p><p>好的 Agent 交互设计，绝不是把过程藏在转圈加载条后面装神秘，而是把“它正在看什么、准备改哪里、错了怎么一秒退回”摊在明面上。用户在终端里看着 Claude Code 先 `grep` 定位调用点、再读完单测、最后给出干净的最小改动 Diff，每一步都可核查、可中断、可回滚。只有确信自己随时踩得住刹车，专业团队才敢把真正的核心生产仓库和财务数据交出去。</p><h2>八、从 Multi-Clauding 到调度百人 Agent 舰队，以及被严重低估的“自我复盘”</h2><p>谈到未来两三年的工作形态，Cat Wu 勾勒出一条清晰的三级跳路径。早期大家习惯开一个对话框一问一答，像在跟一个反应很快的搜索引擎聊天；现在重度开发者已经进入 **Multi-Clauding** 阶段，同时在终端里开三五个独立会话并行改代码、写测试、查日志、跑迁移；而她眼中的工作终局，是一个人类同时指挥 **50 到 100 个自主 Agent 组成的舰队**。</p><p>到那个阶段，人类的核心价值将彻底告别亲手敲代码的执行层，收缩并拔高到三件更硬核的事情上：在几十条并行流水线里判断该把宝贵的注意力抽检到哪几个高风险任务上、建立铁面无私的验收标准来把关最终产出，以及把精准的纠偏反馈沉淀回系统，让整支舰队越跑越稳。</p><p>回到当下就能立竿见影的实操层面，她特别点出了一个绝大多数人用 Claude Code 时都忽略的绝招。当 Agent 改崩代码或漏掉边界条件时，大多数人的本能反应是烦躁地抢回键盘自己手动修好，或者直接删掉重来。这种做法看似省了两分钟，其实白白浪费了最值钱的系统升级信号。更高效的动作恰恰是忍住动手，反过来**要求模型自我复盘刚才为什么犯错（ask the model to introspect on its own mistakes）**——让它自己指出是哪份上下文缺失、哪条仓库暗坑没写进文档，顺手把教训凝练成一条回归测试或一行高信号项目规范（如 `CLAUDE.md`），下次整套系统就再也不会在同一个坑里连摔两次。</p><pre><code># High-Leverage Agent Mistake Loop (Cat Wu&#39;s Introspection Pattern)
+1. Resist silently fixing the broken diff yourself.
+2. Ask: &quot;Why did you miss this edge case? Which missing context or rule in our repo caused it?&quot;
+3. Distill the root cause into either:
+   - a fast regression test in tests/, OR
+   - a single high-signal guardrail line in CLAUDE.md.
+4. Re-run the task to confirm the system itself got smarter.</code></pre>
+    <ul><li>发版周期从六个月压缩到按天上线，靠的是彻底拆掉中间审批链与高强度内部自用（dogfooding）：直接做出原型跑在内部环境里，比在文档里争论三周便宜得多。</li><li>Research Preview（研究预览版）是一套降低组织阻力的发射器：先把核心链路丢给重度用户挨打，看真实留存决定加注还是干脆砍掉，不背永久维护包袱。</li><li>Evals 成了新的 PRD：概率型系统管不住散文需求文档，一组覆盖真实痛点与高频翻车案例的结构化评测集，才是研发与产品之间最硬的行为强制函数。</li><li>在“Just Do Things”文化下，岗位说明书成了虚构条框：代码成本塌缩后，决定产品成败的核心瓶颈从“怎么造出来”转向“做什么”的稀缺产品品味。</li><li>为下一代模型做产品：刻意瞄准今天模型勉强能跑通、偶尔还会掉链子的边缘地带搭好骨架，等几个月后新基座上线，直接吃满阶跃式体验红利。</li><li>从 Multi-Clauding 走向指挥 50 到 100 个自主 Agent 舰队；眼下最被低估的技巧，是在 Agent 写歪时忍住手动接管，逼它自我复盘根因并沉淀进项目规范。</li></ul><p>听完 Cat Wu 这场 86 分钟的拆解，最扎心也最提神的事实是：过去十年大厂教给我们的那套“精密职能分工 + 层层立项评审 + 厚重需求文档”的职业安全垫，正在按月融化。当编程 Agent 把从想法到可运行原型的成本打到地板，纯靠当“需求传话筒”的产品经理和纯靠“照图搬砖”的程序员，都会同时感受到剧烈挤压。
+
+换个角度看，这套新规则对独立开发者和小型精锐团队其实极其友好。你再也不用养一个二十人的跨职能大部门，一个人就能用 Evals 钉死质量底线、拿 Research Preview 试探真实市场、靠多开 Agent 并行推进，把过去一个季度才能磨出来的工具压到几天内交卷。眼下最划算的投资就是练熟三件接地气的基本功：打磨对好产品的挑剔品味、养成用真实坏案例建评测集的习惯，以及在 Agent 翻车时逼它复盘并把教训写进系统——这三件事练扎实了，你一个人身后站着的就是一支随时听调遣的小队。</p>
+    
+  </article></main></noscript></div>
+  </body>
+</html>

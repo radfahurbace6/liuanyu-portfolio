@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>头盔里的一句随口话，怎么交给 Claude Code？ — 刘安宇</title>
+    <meta name="description" content="Lex Fridman 把录音设备放进了摩托车头盔。听他和 Boris Cherny、Katelyn Lesse 聊编程，我最感兴趣的是信号恢复后发生的事。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/dec26-claude-engineering/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="头盔里的一句随口话，怎么交给 Claude Code？ — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/dec26-claude-engineering/">
+    <meta property="og:description" content="Lex Fridman 把录音设备放进了摩托车头盔。听他和 Boris Cherny、Katelyn Lesse 聊编程，我最感兴趣的是信号恢复后发生的事。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/dec26-claude-engineering-2.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BVus3jZw.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-D1gxGhfs.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-Dn_EKdlM.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>头盔里的一句随口话，怎么交给 Claude Code？</h1><p>刘安宇 · 2026.12.20</p>
+    <p>Lex Fridman 把录音设备放进了摩托车头盔。听他和 Boris Cherny、Katelyn Lesse 聊编程，我最感兴趣的是信号恢复后发生的事。</p><p>Lex Fridman 在头盔里装了一台录音机。即使没有网络，他也能把给 Claude 的任务说出来，等重新联网后交给程序处理。在这期访谈里，Claude Code 负责人 Boris Cherny 讲了自己怎样用一句话安排来录节目的差旅，平台工程负责人 Katelyn Lesse 则说，她常常要回应别人派出的助手。把三个人的经历接起来，一项任务从开口到交付，中间至少有三道容易被省略的判断。它属于哪一场讨论，谁能决定下一步，最后由谁确认结果。两位嘉宾对多智能体的不同观察，还提供了一种检验办法，看看增加的计算究竟替人省下了哪部分工作。</p>
+    <a href="https://www.youtube.com/watch?v=Ghu6Od2nCuA">Anthropic, Claude, Claude Code, AI Agents &amp; the Future of Programming | Lex Fridman Podcast #507</a>
+    <h2>一段离线录音，何时变成了指令？</h2><p>把 Lex 的头盔拆开看，里面最要紧的是一块磁铁。他用它固定一台 Plaud 录音设备。摩托车穿过没有信号的地方，路上冒出来的念头先以声音的形式留在本地。等网络恢复，录音才同步、转写，随后交给 Claude，接入已有会话或者另起一场。这个看似炫目的演示有一道很朴素的时间差。说话的人在路上，真正能采取行动的程序在未来。</p><p>Lex 最初以为，自己每次开口得先交代项目名。用了一段时间，他觉得 Claude 已经很会猜该接哪一段，便把这一步也省了。这是主持人自己搭配设备和软件的用法。把录音机放进头盔，没有赋予 Claude Code 在断网时运行的能力。更值得追问的是，一个人敢于省掉项目名，究竟把原先由他完成的哪几道判断交给了机器？</p><p>我会把其中一次交接放慢。转写要先保住原话，尤其是「先别改」里的那个否定词。归档要从几个相似的项目里选对一个。执行又多出一个问题，录音里的人是在给未来的自己留想法，还是已经决定让别人动手？只查最后跑起来的程序，前面三次判断就会混成一次成败。程序可能完美实现了一个人早已打消的念头。</p><p>在采访里，Lex 还提到工作出了岔子会收到短信。能把异常送回本人，至少补上了这段异步协作的回程。接下来最难察觉的那类错误，是系统把任务送错地方以后，依然顺顺利利地做完了。</p><h2>Boris 的机票，藏在一次对话之外</h2><p>Boris Cherny 用来解释自己如何写提示的例子，是来参加这期节目的行程。他只大致提了录制和订票，Claude 去找了讨论此事的 Slack 私信和日历邀请，订了机票，又找出同行的 Katelyn Lesse 住哪家酒店，安排了同一家，最后把行程填回日历。少写的那些字，大多已经有人在别处写过一遍。</p><p>这几份材料各有不同的证明力。邀请能帮助确定到场时间，私信可能解释为什么需要提前一天到，同行者的酒店提供了一个选择住宿的线索。把它们一股脑放进模型的上下文，模型可以把故事讲圆。真正棘手的情况，是其中两份材料互相打架。日历已经改期，私信仍在讨论旧日期，酒店倒是两天都有房。</p><p>我会用这组矛盾测试一个订票助手。把其他资料原样保留，只更新日历，看看它能否指出冲突，能否先找可选航班，把付款留到日期确认之后。再把同行人的住宿换成离录制地点很远的酒店，观察它是否仍把「同行」无条件解释为「必须同住一家」。这两个反事实能分开检验它对事实和偏好的处理。</p><p>换到代码仓库里，产品文档、最近一次讨论和正在运行的版本同样可能给出三种答案。我的验收标准很简单。助手准备修改行为时，能不能交代哪一条要求来自谁，哪一条只靠推断，遇到分歧又优先听了谁。</p><p>知情和授权也该分开记录。一个人同意共享日历，和同意别人代他使用公司的差旅预算，显然需要回答两道不同的问题。</p><h2>从修好一个测试，到长期照看一个仓库</h2><p>Boris 在节目中把自己早晚两种委托方式并排放在一起。早些时候，指令能精确到修好某个测试。现在，他会让 Claude 持续维护代码库的健康，把发现坏掉的测试、优化持续集成等工作一并委托出去。一个动词的变化，带走了原来最容易拿到的东西，任务的终点。</p><p>假设一组测试偶尔失败。修掉一次报错，可以通过重跑看到结果。长期维护的人却要分辨三种相似的现象。产品行为确实退化了，几个测试争用同一个临时文件，或者外部服务有时来不及响应。把等待时间一律延长，短期通过率可能上升，每次真正出错时开发者也要等得更久。单看绿色对勾，助手做得很好。</p><p>Anthropic 另有一篇关于长时间运行智能体的工程记录，里面描述了两种很具体的失败。一个会话试图一次完成整个应用，耗尽上下文后只留下半成品。另一个接手的会话看到项目已经像模像样，很快宣布完工。两个错误恰好相反，却都指向同一个缺口，接班者看不到还有什么承诺没有兑现。</p><p>团队让首轮程序建立按用户行为描述的功能清单，之后的会话逐项推进，写进度记录、留下版本提交。把这个思路移到维护工作，我会让每一次修改都留下故障样本、时间成本和仍未排除的原因。明天接班的助手才有机会判断，今天的绿灯究竟解决了什么。</p><p>在复刻聊天应用的实验里，接班程序启动本地服务后，先在浏览器中新建会话、发出消息、等到回复，确认最基本的交互还活着，再开始添加功能。团队也写下工具的盲区，当时那套浏览器自动化工具看不到某些浏览器原生弹窗。记录「已验证」时多写一句「用什么验证」，下个接手的人就知道哪些角落还值得自己看一眼。</p><h2>当别人的助手来找你签字</h2><p>Katelyn 描述了另一种方向的变化。她感觉自己与 Claude 的很多互动，开始于收到一个需要回应的问题。发问的甚至可能是 Boris 的助手。它为了完成 Boris 交代的事走到一个关口，需要 Katelyn 回答或者批准。表面看是聊天框里多了一条消息，实际上一项工作的发起人、执行者和作决定的人已经分开了。</p><p>如果我是那个被叫来的人，最难回答的消息大概是「可以继续吗」。我得先弄明白是谁安排的工作，刚刚查到了什么，点头之后会发生什么。任务跑了两个小时，来问我的助手也许读过几十份文件，我只有下一场会议前的两分钟。让它把对话全部转给我，我又得把这两个小时重过一遍。</p><p>拿数据库字段改名做个例子。负责改页面的人问我能否删除旧字段，我需要看的东西可能只有两项。还有哪一个旧版客户端会读它，以及保留兼容代码多长时间会妨碍什么。若现有日志只覆盖最近一天，恰巧有个每周才跑一次的导出任务，「昨天无人读取」就不足以支持删除。这个时间盲区比一大段实现摘要更值得占据通知的第一行。</p><p>当助手能同时开出十项任务，等待人回答的队伍也可能长十倍。我想给这类系统加一项很少出现在代码榜单上的测量。完成同一批工作，负责人总共被叫回多少次，其中又有多少次，在看完消息之后还得自己重新查资料？</p><h2>多开几个助手，省下的是时间还是判断？</h2><p>这一期最值得并排读的，是两位嘉宾关于多智能体的两段回答。Katelyn 说，他们在一些实验中把相同的计算预算分给不同工作，有的执行，有的评判结果并要求返工，还有的充当执行者遇到难题时才请教的顾问。调整这些分工，结果能改善。Boris 随后谈到另一组经验，很多时候多智能体最明显的收益是缩短等待，单个助手如果也有机会多试几轮，最终结果可能接近。</p><p>两段话可以同时成立。假设一个人有三十分钟要查三份互不相干的材料。三路同时读，最直接的好处是第一份答案来得快。若三个助手都拿到同一份错漏很多的说明，又都沿着说明写实现，它们很可能提前交付三份相似的错误。要证明多花的资源值得，需要给单个助手同样的重试机会。</p><p>Boris 还谈到分开的上下文能减少互相影响。Katelyn 补充了跨度特别大的任务，一个窗口装入某个领域的资料、技能和工具，另一个窗口专心处理不同领域。这里有一个容易被忽视的收益，第二个人可以先形成自己的判断，再看到第一个人的结论。若检查者一开始就拿到作者那篇逻辑流畅的自我辩护，独立检查的用处会被削弱。</p><p>所以我会把验收分成两轮。先给检查者原始要求和可运行的成品，让它独立记录异常。再交出实现者的理由，专门解释分歧。两轮都要记录总开销、交付时间和剩余缺陷。这样才能看出自己花钱买到的是更快的反馈、更多的尝试，还是一次真正改变结论的复核。</p><h2>一群助手开始互写文件之后</h2><p>两小时过后，谈话转到了包在模型外围的程序。Boris 说，随着模型进步，团队在删掉一些特殊提示和专用工具。同时，他们还要把模型已经表现出来的新能力变成用户可以使用的功能。一个例子是启动子助手。起初要能创建它，随后还得控制它使用哪个模型、投入多少计算、工作到什么时候。</p><p>最有意思的一步来自观察。Boris 发现，Claude 在处理一些复杂工作时会自己写文本文件，让不同助手往里面提交内容。文件临时承担了通信的职责。团队后来提供了发送消息的工具。这个次序很有启发，模型已经用手头的材料勉强做成某件事，产品团队再决定值不值得给它一条更直接的通路。</p><p>但让消息到得更快，仍然要回答消息送达时世界有没有变化。回到那顶头盔。假如 Lex 在山里录了两条语音，第一条想改一段程序，第二条想保留现状，恢复联网后较短的第二条反而先转写完。按服务器收到文字的顺序执行，最后做出的可能恰好是他放弃的选择。</p><p>我希望软件留下录音发生的时间、归入的会话和采取行动时所见的版本。若后来一句话已经撤回先前的决定，旧任务应该停下来。一个人说半句话就能让计算机开始工作，的确很迷人。若他改了主意，也应该只用半句话就能让它停住。</p>
+    <ul><li>一条简短指令能生效，往往因为上下文早已散落在私信、日历和项目历史中。</li><li>长期维护要让接班者看见尚未兑现的承诺和验证过的结果。</li><li>比较多个助手时，给单个助手同样的尝试预算，同时记录用时、缺陷和人的介入次数。</li></ul><p>头盔里的录音还让我想到一个更私人的问题。人自言自语的时候，常常先把一个很差的方案说完整，才听出来自己为什么不喜欢它。如果每一句话都会自动变成任务，下一次开口前，我可能先在心里把它审查一遍。那样一来，录音机最初带来的自由就少了一半。我想保留一个只替我记下来、允许我第二天反悔的地方。</p>
+    <h2>资料来源</h2><ol><li><a href="https://lexfridman.com/boris-cherny-katelyn-lesse-transcript">Lex Fridman Podcast #507 · 访谈文字稿</a></li><li><a href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">Anthropic · Effective harnesses for long-running agents</a></li></ol>
+  </article></main></noscript></div>
+  </body>
+</html>

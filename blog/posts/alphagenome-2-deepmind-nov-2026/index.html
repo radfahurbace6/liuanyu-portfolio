@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>AlphaGenome 2：把基因组预测推进到单细胞分辨率，读懂那 98% 的「调控暗物质」 — 刘安宇</title>
+    <meta name="description" content="Google DeepMind 研究员 Žiga Avsec 与 Adam Gayoso 做客官方播客，拆解 AlphaGenome 2 如何用 1 亿份单细胞图谱与百万碱基对条件 Transformer，破解非编码区调控密码，把因果变异召回率翻倍，同时坦诚划清科研加速与临床诊断的边界。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/alphagenome-2-deepmind-nov-2026/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AlphaGenome 2：把基因组预测推进到单细胞分辨率，读懂那 98% 的「调控暗物质」 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/alphagenome-2-deepmind-nov-2026/">
+    <meta property="og:description" content="Google DeepMind 研究员 Žiga Avsec 与 Adam Gayoso 做客官方播客，拆解 AlphaGenome 2 如何用 1 亿份单细胞图谱与百万碱基对条件 Transformer，破解非编码区调控密码，把因果变异召回率翻倍，同时坦诚划清科研加速与临床诊断的边界。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/alphagenome-2-deepmind-nov-2026-1.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BVus3jZw.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-D1gxGhfs.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-Dn_EKdlM.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>AlphaGenome 2：把基因组预测推进到单细胞分辨率，读懂那 98% 的「调控暗物质」</h1><p>刘安宇 · 2026.11.11</p>
+    <p>Google DeepMind 研究员 Žiga Avsec 与 Adam Gayoso 做客官方播客，拆解 AlphaGenome 2 如何用 1 亿份单细胞图谱与百万碱基对条件 Transformer，破解非编码区调控密码，把因果变异召回率翻倍，同时坦诚划清科研加速与临床诊断的边界。</p><p>在这期 39 分钟的 Google DeepMind 官方播客里，Žiga Avsec 与 Adam Gayoso 向主持人 Hannah Fry 拆解了 AlphaGenome 2 的底层跃迁。人类基因组里高达 98% 的序列并不编码蛋白质，却像操作系统一样精密调控着每个基因在何时何地开启，也是近九成候选药物倒在临床试验的关键症结。前代基因组模型大多停留在「整块组织均值」的粗糙粒度，AlphaGenome 2 则基于超 1 亿份人类与小鼠单细胞数据，构建出条件化 Transformer 架构：只要输入长达一百万碱基对的 DNA 序列，再指定心肌细胞或激活态免疫细胞等目标细胞状态，就能零样本预测基因表达与染色质可及性。它把识别基因表达改变变异的能力推高近两倍，单细胞因果 eQTL 召回率同样翻倍，并通过面向非商业科研的 API 开放给全球实验室。两位作者也保持了极高克制：模型定位是放大 GWAS 与湿实验效率的研究加速器，距离独立临床诊断仍有明确边界。</p>
+    <a href="https://www.youtube.com/watch?v=uND6iY2qp_c">AlphaGenome 2: Teaching AI to read the entire human genome</a>
+    <h2>一、98% 的「调控暗物质」：为什么九成新药折戟临床</h2><p>AlphaFold 解决蛋白质三维折叠问题之后，外界很容易产生一种错觉，仿佛生命科学的底层密码已经解开大半。Žiga Avsec 在播客开头就用一组硬数字把视角拉回地面：人类基因组大约有三十亿个碱基对，真正负责编码蛋白质的序列只占百分之二，剩下的百分之九十八全部属于非编码区。过去很长一段时间里，学界曾戏称这片区域为「垃圾 DNA」，但近二十年的分子生物学证据已经坐实，它们其实是整套生命系统的调控软件，决定着哪段基因在肝脏里沉默、在心肌里全速运转、又在免疫细胞遭遇病原体时瞬间拉响警报。</p><p>这百分之九十八的盲区，直接连着现代制药业最昂贵的痛点。两位研究者提到，目前进入临床试验的候选药物大约有百分之九十最终失败，其中很大一部分并非化学分子本身设计粗糙，而是研发团队从源头上就选错了疾病靶点，或者没看清某个非编码突变在真实人体细胞里究竟拨动了哪根调控杠杆。全基因组关联分析（GWAS）可以告诉科学家「染色体上某一片区域和某种疾病高度相关」，却很难指明到底是哪一个单碱基变异在起作用、它又影响了哪一个细胞亚群里的哪条通路。</p><p>把 AlphaFold 和 AlphaGenome 2 放在一起看，Google DeepMind 的生物计算拼图显得非常清晰。前者回答「已知一段蛋白序列，它会折叠成什么结构」，后者直奔更上游、也更晦涩的「读懂一段百万碱基对的 DNA 原文，它在不同细胞里会触发怎样的调控指令」。只有把调控层面的因果链条打通，罕见病致病位点排查和早期药物靶点验证，才能从大海捞针式的湿实验试错，转变成有高置信度排序的计算指导。</p><p>关键背景：人类基因组中超过九成与复杂疾病相关的遗传变异落在非编码区。读懂这 98% 序列的调控逻辑，是从「统计相关」跨向「机制因果」的必经关口。</p><h2>二、从组织均值到单细胞分辨率：条件化 Transformer 的架构转折</h2><p>要理解 AlphaGenome 2 相对第一代的实质跨越，得先看清前代基因组模型的结构性天花板。早期的序列预测模型大多喂的是「整块组织测序（bulk tissue）」数据——把一小块心脏、大脑或肿瘤组织打碎混合在一起，测出一份平均化的基因表达读数。这种做法就像把整座交响乐团所有乐器的声音混成一条单声道音轨，再试图反推第二小提琴手在第三十小节有没有拉错一个音。一旦某个罕见致病突变只影响占比不到百分之二的特定免疫细胞或神经元亚型，信号在组织均值里立刻被彻底淹没。</p><p>Adam Gayoso 解释了 AlphaGenome 2 破局的核心设计：它不再输出固定数量的静态组织轨道，而是进化成一套「条件化（conditional）」Transformer 基因组模型。推理时，模型同时接收两路输入——一路是长达一百万碱基对（1 megabase）的 DNA 序列窗口，另一路则是用户指定的目标细胞类型或细胞状态表征，比如静息态心肌细胞、处于炎症激活态的 T 细胞，或是某种尚未写进标准图谱的新实验细胞状态。模型根据这两路条件联合推理，直接输出该细胞在该序列上的基因表达水平与染色质可及性预测。</p><p>这种条件化架构的精妙之处，在于它彻底打破了「预定义标签集」的死锁。细胞在生命体里从来不是静止的离散分类，而是随发育阶段、微环境刺激和疾病进程连续漂移的动态状态。把细胞状态编码成可输入的条件向量之后，模型学到的是「DNA 序列语法」与「细胞转录因子环境」之间的通用交互规律，而不是死记硬背几百个固定组织的经验曲线。</p><h2>三、吃透 1 亿份单细胞图谱：零样本迁移为何不用重新微调</h2><p>支撑这套条件化架构跑通的燃料，是过去几年全球生命科学界积累出的海量单细胞测序数据。AlphaGenome 2 在横跨数十种组织、总计超过一亿份人类与小鼠单细胞图谱上完成了联合训练。把人类和小鼠两个物种的数据放进同一个训练锅里，背后藏着非常扎实的进化生物学直觉：哺乳动物的关键基因调控元件在跨物种演化中高度保守，双物种数据既成倍扩充了序列变异的天然样本量，也迫使模型剥离物种噪音，抓住真正决定调控功能的保守序列基序。</p><p>真正让一线湿实验科学家眼前一亮的，是模型由此涌现出的「零样本条件泛化」能力。现实科研里，生物学家常常在培养皿里用一种新药或基因编辑工具处理细胞，得到一批文献里从未出现过的全新细胞状态。按传统 AI 范式，实验室得先收集巨量配对数据、租算力卡微调模型，门槛高得吓人。而在 AlphaGenome 2 上，研究者只需把自己新测出来的实验单细胞图谱作为条件输进去，完全不需要微调权重，模型就能直接推演出任意 DNA 突变在这种新细胞状态下的调控后果。</p><p>两位作者也点出了工程上最棘手的平衡：一亿份单细胞测序数据本身充满了技术噪声、测序深度不均和批次效应。如果直接生吞原始计数矩阵，模型很容易把不同实验室的测序仪偏差误认成生物学规律。团队在数据清洗、跨批次表征对齐和损失函数设计上投入了大量功夫，才让模型把算力真正花在学习调控因果上，而不是拟合实验误差。</p><ul><li>1 亿+ 人类与小鼠单细胞图谱联合训练，利用跨物种进化保守性提升序列调控泛化力</li><li>支持零样本接入实验室自定义单细胞状态，省去昂贵的私有算力微调流程</li><li>显式处理测序深度与批次噪声，防止模型把仪器偏差误学成基因调控信号</li></ul><h2>四、百万碱基跨度与单字母突变：把因果变异召回率拉高两倍</h2><p>DNA 在细胞核里并不是拉直摆放的棉线，而是经过精密折叠的三维染色质团块。这就导致了一个令传统短窗口算法束手无策的现象：位于几十万个碱基对之外的一段增强子序列，可能在三维空间里正好贴在目标基因启动子旁边，其中一个单碱基字母的替换，就能把远处基因的表达量腰斩。如果模型视野只有几千个碱基对，它根本看不见这段远距调控连线。</p><p>AlphaGenome 2 将输入上下文直接拉到一百万个碱基对，同时保留单碱基分辨率的敏感度。研究者可以把整段百万字母 DNA 喂给模型，只改动正中间的某一个字母，再对比突变前后预测出的基因表达曲线和染色质开放峰，就能在计算机里瞬间完成一次「虚拟定点突变实验」。根据播客披露的评测结果，与此前最强的基准模型相比，AlphaGenome 2 识别出影响基因表达变异的数量接近翻倍；在高精确度区间内，对单细胞因果 eQTL（表达数量性状位点）的召回率同样实现翻倍。</p><p>这一指标跳升在真实基因组研究里的含义非常实在。过去科学家面对一条包含几十个连锁变异的候选区段，因为它们在人群中总是打包一起遗传，仅靠统计相关性根本分不清谁是真凶、谁只是坐在旁边的无辜乘客。AlphaGenome 2 的单碱基扰动打分就像一把高倍手术灯，能迅速把那几十个高度连锁的候选位点按机制影响拉开梯度，让湿实验团队把宝贵的 CRISPR 编辑预算精准砸在排名前两三位的高概率靶点上。</p><h2>五、高精确度与坦诚的边界：为什么它还不是临床诊断工具</h2><p>科研访谈里最能检验团队成色的，从来不是他们把亮点吹得多响，而是他们如何界定自己模型的失灵边界。在 Hannah Fry 追问 AlphaGenome 2 能否直接走进医院帮患者下诊断时，Žiga Avsec 和 Adam Gayoso 的回答干脆且清醒：目前绝对不能把它当作独立临床诊断工具。它的定位是与 GWAS、单细胞 eQTL 以及湿实验互补的科研加速器，而不是取代实验验证的黑箱神谕。</p><p>两位作者给出了非常具体的技术拆解：AlphaGenome 2 当前呈现出明显的「高精确度、有限召回率」特征。换句话说，当模型非常笃定地标出某个单碱基突变会显著改变特定细胞的基因表达时，这个判断在后续实验里往往非常靠谱；但反过来，如果模型没有亮红灯，绝不意味着这个突变就一定安全无害。生物学里存在大量涉及转录后修饰、蛋白质半衰期、跨细胞微环境信号传导以及复杂环境交互的机制，这些环节超出了单纯从 DNA 序列预测转录调控的建模范围。</p><p>这种克制的表述，反而比漫天许诺「AI 一键攻克所有遗传病」更有分量。罕见病临床诊断牵涉真实病人的生命决策，一次假阴性就可能耽误整个家庭的治疗窗口。把「高精确度筛选优先队列」与「临床级确定性排除」严格切分开，既保护了科研可信度，也为医院和药企指明了当下最安全、回报最高的接入姿势——用它把上万个未知意义变异（VUS）压缩成十几个可验证假设，再交回分子实验与临床遗传学家拍板。</p><p>工程与科研启示：面对「高精确度、有限召回」的科学 AI 模型，最稳妥的工作流是将其放在漏斗上游做候选优先级排序（triage），而非放在下游做一票否决式的安全放行。</p><h2>六、从单点模型到开放科学栈：AlphaGenome Atlas 与 API 的生态野心</h2><p>Google DeepMind 在 AlphaFold 身上吃透了一条宝贵经验：一个科学模型就算论文指标再漂亮，如果只锁在自家机房里，对现实世界的推力永远有限；只有当全球成千上万个不懂深度学习集群运维的生物实验室都能一键调用，数据飞轮和临床突破才会真正转起来。围绕 AlphaGenome 2，团队同步铺开了一整套开放科学基础设施：把前代 AlphaGenome、预计算好的 AlphaGenome Atlas 图谱与最新的 AlphaGenome 2 通过非商业科研 API 串联起来，让一线研究者直接按坐标查询或提交自定义序列。</p><p>这一步把计算基因组学的门槛压低到了浏览器和脚本级别。过去想要跑通一套百万碱基对级别的 Transformer 推理管线，实验室得配齐高端加速器、搞定分布式权重加载和复杂的基因组坐标对齐脚本，绝大多数中小型罕见病课题组根本玩不起。现在，遗传学家在拿到患者全基因组测序结果后的几分钟内，就能通过 API 把可疑非编码突变放进对应患病组织的单细胞状态里跑一遍虚拟扰动，立刻获得可复现的机制线索。</p><p>更深一层看，AlphaGenome 2 的开放策略也在悄悄重塑计算生物学的分工格局。基础模型层由具备亿级单细胞数据整合能力与大规模 TPU 集群的少数前沿实验室持续迭代，而下游的疾病机制解码、罕见病家系排查和细胞治疗设计，则全面交还给全球细分领域的生物学家。当「读懂任意 DNA 序列在任意细胞里的表达指令」变成像查词典一样低摩擦的日常动作，生命科学从描述性学科走向可编程工程学科的进程，才算真正踩下油门。</p>
+    <ul><li>人类基因组 98% 的非编码区承担着细胞调控软件的核心职能，也是约 90% 候选新药临床失败的关键盲区。</li><li>AlphaGenome 2 用条件化 Transformer 取代静态组织均值预测，输入 100 万碱基对 DNA 与目标细胞状态即可预测单细胞级表达与染色质可及性。</li><li>依托超 1 亿份人类与小鼠单细胞图谱训练，模型支持零样本适配全新实验细胞状态，无需额外微调权重。</li><li>在单碱基虚拟突变评测中，AlphaGenome 2 识别影响表达变异的数量接近翻倍，高精确度下的单细胞因果 eQTL 召回率同样翻倍。</li><li>团队明确界定模型为「高精确度、有限召回」的研究加速器，定位是赋能 GWAS 与湿实验排序，而非替代临床诊断。</li></ul><p>听完这期播客，最打动我的反而是两位研究者身上那种久违的科学分寸感。在 AI 圈动辄把每个小版本更新吹成「终结人类疾病」的嘈杂空气里，Žiga Avsec 和 Adam Gayoso 老老实实把「高精确度但召回有限」「不能当临床诊断工具」摆在台面上讲透。真正硬核的技术突破根本不需要靠夸大其词来撑腰：从组织均值跨进单细胞条件推理、吃进一亿份跨物种图谱实现零样本迁移、把百万碱基对上的单字母因果召回翻倍，这些实打实的工程与算法进步，本身就足以改写未来五年罕见病排查和药物靶点验证的工作流。</p>
+    
+  </article></main></noscript></div>
+  </body>
+</html>

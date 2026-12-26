@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Mike Krieger 揭秘 Anthropic Labs：按半年后的模型做产品，用“意图工件”破解代码审查瓶颈 — 刘安宇</title>
+    <meta name="description" content="孵化出 Claude Code 与 MCP 的 Anthropic Labs 到底怎么运转？Instagram 联合创始人 Mike Krieger 在 SIERRA Ventures 峰会摊开内部方法论：无层级的两周“押注小组”、人随产品一起毕业、周末跨语言迁移几十万行代码，以及破解 AI 时代审查瓶颈的“意图工件”。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/mike-krieger-sierra-ventures-oct-2026/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Mike Krieger 揭秘 Anthropic Labs：按半年后的模型做产品，用“意图工件”破解代码审查瓶颈 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/mike-krieger-sierra-ventures-oct-2026/">
+    <meta property="og:description" content="孵化出 Claude Code 与 MCP 的 Anthropic Labs 到底怎么运转？Instagram 联合创始人 Mike Krieger 在 SIERRA Ventures 峰会摊开内部方法论：无层级的两周“押注小组”、人随产品一起毕业、周末跨语言迁移几十万行代码，以及破解 AI 时代审查瓶颈的“意图工件”。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/mike-krieger-sierra-ventures-oct-2026-2.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BVus3jZw.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-D1gxGhfs.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-Dn_EKdlM.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>Mike Krieger 揭秘 Anthropic Labs：按半年后的模型做产品，用“意图工件”破解代码审查瓶颈</h1><p>刘安宇 · 2026.10.06</p>
+    <p>孵化出 Claude Code 与 MCP 的 Anthropic Labs 到底怎么运转？Instagram 联合创始人 Mike Krieger 在 SIERRA Ventures 峰会摊开内部方法论：无层级的两周“押注小组”、人随产品一起毕业、周末跨语言迁移几十万行代码，以及破解 AI 时代审查瓶颈的“意图工件”。</p><p>只有 27 分钟，却几乎是 2026 年含金量最高的前沿 AI 产品与研发组织复盘之一。作为 Instagram 联合创始人、Anthropic 前首席产品官及现任 Anthropic Labs 联合负责人，Mike Krieger 在 SIERRA Ventures CXO 峰会上，把孵化出 Claude Code 和 Model Context Protocol（MCP）的内部“炼金房”拆得明明白白。他总结出六条极其锋利的一线法则：第一，绝不围着今天的能力天花板雕花，永远按“六个月后下一代模型的能力”去设计产品形态；第二，Labs 内部不设传统行政经理，采用直接负责人（DRI）带队的“两周押注小组”，每两周冷酷评审一次继续还是转向，把及时砍掉坏点子当成健康纪律；第三，彻底根除大厂研究院“只做原型不落地”的顽疾——项目孵化成功后，原班人马连人带产品一起转进核心产品线；第四，戒掉只让 AI 干琐碎小活的习惯，像周末让 Claude 自动把几十万行 Python 迁到 TypeScript 那样“不讲理地委托”；第五，代码编写不再是瓶颈，人类理解力才是，团队开始要求 AI 在提交巨型 PR 时必须附带结构化的“意图工件（Artifacts of Intent）”；第六，创业公司别拿底层规模和基础模型大厂硬碰硬，深扎垂直工作流、守住团队节奏防过劳才是活路。</p>
+    <a href="https://www.youtube.com/watch?v=ZkDRXs_LvWw">Mike Krieger, Co-lead of Anthropic Labs: Lessons Learned at the Frontier</a>
+    <h2>一、按“六个月后的模型”画图纸：别把时间浪费在修补今天的短板</h2><p>Anthropic Labs 在过去两年交出了两份改写整个行业格局的答卷：一个是把编程范式推向终端自主代理的 Claude Code，另一个是成了全球 AI 工具互联事实标准的 Model Context Protocol（MCP）。主持人问 Mike Krieger，这支孵化石头缝里长出爆款的小团队，底层选品逻辑到底是什么？</p><p>Krieger 给出的第一条军规极其反直觉：千万别围着今天模型的能力上限去做“精巧的补丁产品”。如果你今天花四个月写了一套极其复杂的提示词路由、状态机编排和容错胶水，只为了勉强哄着当前模型完成某个任务，等你产品刚上线，下一代基础模型发布，原生一步就能把你的整套复杂脚手架碾成废铁。</p><p>Anthropic Labs 的做法恰恰反过来——团队时刻盯着内部还没发布的前沿训练路线图，按“六个月后模型大概率能做到什么”来提前设计产品交互形态。哪怕今天的旧模型跑在原型里还有点磕磕绊绊、成功率只有五六成，只要交互范式本身是对的，等下一代基座一换上去，整个产品体验就会瞬间跨过引爆点。Claude Code 当初之所以能跑出来，正是提前押中了长上下文自主工具调用的跃迁。</p><h2>二、没有行政经理的“两周押注小组”：把砍项目当成日常健康纪律</h2><p>大公司做内部创新实验室，十有八九会死在官僚层级和沉没成本上：立一个项目先开三周评审会、配一位经理管十个人、定一个季度 OKR，结果做了一个月大家心里都知道方向不对，但谁都不肯承认，只能硬着头皮把 PPT 做满一季度。</p><p>Anthropic Labs 彻底拆掉了这套旧机器。Krieger 介绍，Labs 内部采用极度扁平的“押注小组（Bet Pods）”结构，每个方向由一名“押注负责人（Bet Lead）”充当直接责任人（DRI），最关键的制度设计在于——这位负责人名下管理着零名直属汇报下属。没有汇报线、没有绩效考核政治，所有人只围着同一个产品假设并肩冲刺。</p><p>在节奏上，团队执行冷酷的“两周坚持或转向（Persevere or Pivot）”评审机制。每隔十四天，大家把真实跑起来的原型和用户信号摊在桌上：有戏就加码推进，没戏就当场果断关停、立刻把精锐人手抽回下一个高潜押注。在 Labs 文化里，两周干脆利落地毙掉一个死胡同方向，非但不是失败耻辱，反而是最受推崇的组织纪律。</p><h2>三、根治大厂研究院通病：项目毕业，原班人马一起搬过去</h2><p>即使某些大厂研究院偶尔真做出了一两个惊艳原型，往往也会死在“交接棒”那一公里。研究院把演示版丢给核心产品部，自己转身去追下一个炫酷论文；核心产品部接手一堆没人看得懂的实验代码，既没感情也没上下文，最后只能束之高阁。Krieger 毫不客气地吐槽，很多传统企业实验室最后都沦为了高薪“退休社区（retirement communities）”。</p><p>Anthropic Labs 用一条极简单的组织规则把这道断层焊死了：人随产品一起毕业（Move the Team With the Product）。只要某个押注小组在 Labs 里跑通了真实需求、验证了产品市场契合度，准备升级为 Anthropic 正式核心产品，公司绝不搞冷冰冰的文档交接，而是把亲手把它做出来的那批构建者，连人带代码一起打包迁入核心产品组织，由他们自己接着把产品做大。</p><p>这条规则顺带解决了激励相容问题：在 Labs 干活的人心里门儿清，自己不是在给别人画饼做 Demo，一旦押中爆款，自己就是未来旗舰产品的缔造者和掌舵人；而 Labs 本身则不断腾出位置、吸收新鲜血液，永远保持轻盈和饥饿感。</p><h2>四、戒掉“小任务习惯”：学会对 AI 下达周末级的“不讲理委托”</h2><p>谈到一线构建者怎么真正把 2026 年的前沿模型用到极致，Krieger 戳破了一个几乎所有老程序员都在犯的思维惯性——“小任务习惯（Small Ask Habit）”。因为过去两年大家习惯了把大模型当高级自动补全或问答助手，总是不自觉地只让它“帮我写个正则”“帮我重构这二十行函数”“帮我解释一下这个报错”。</p><p>Krieger 分享了自己亲手跑通的一个硬核案例：他直接给 Claude 下达了一项听起来极其夸张的端到端任务——利用一个周末时间，自主把几十万行规模的 Python 代码库完整移植重写成 TypeScript。放在传统思维里，大家会觉得“模型肯定中途跑偏、上下文肯定爆掉”，连试都不敢试；可只要你把验收标准、测试套件和边界条件给清楚，新一代长程 Agent 真能自己拆解模块、跑编译、修报错，周一早上把可运行的迁移结果摆到你面前。</p><p>他的建议很直白：前沿构建者必须刻意训练自己变得“不讲理（be unreasonable）”。每次准备把任务拆成十个碎步自己手把手喂给 AI 之前，先停下来问一句：如果我把整件事的最终验收目标一股脑丢给 Agent，让它连续跑上几个小时，最坏也就损失几美元 Token 费，万一跑通了呢？绝大多数人的天花板，是被自己过时的预期锁死的。</p><h2>五、人类理解力成为新瓶颈：用“意图工件”重构代码审查</h2><p>当你真的开始对 AI 下达周末级的重型任务，下一个瞬间冒出来的难题是什么？Krieger 精准点题：写代码已经不再是软件工程的约束条件，人类的理解吞吐量才是新的硬瓶颈。面对 Agent 一口气交上来的三千行、五千行 Pull Request，如果还指望资深工程师一行行从头读到尾，研发流水线会在审查环节彻底堵死。</p><p>为了破局，Anthropic 内部开始推行一种全新产物——“意图工件（Artifacts of Intent）”。每当 AI 提交大规模代码变更时，不能只冷冰冰地甩出一坨绿绿红红的 Git Diff，而必须同步生成一份高度结构化的决策说明书：这次改动究竟改变了哪些系统不变量、为什么选择方案 A 而不是方案 B、核心数据流和状态转移图长什么样、哪些边界测试验证了这次迁移、还有哪些潜在风险留待人工拍板。</p><p>这实际上把软件审查的抽象层级往上抬了一整档。人类审查者不需要再耗费两小时去肉眼反推“这几百行代码到底想干嘛”，而是先用五分钟通读意图工件，直接审视架构方向和权衡利弊，再有针对性地钻进关键代码路径做抽检。从“读语法”转向“审意图”，是高吞吐 AI 团队必过的演进关口。</p><p>团队立即可抄的 PR 规范：在你的 Agent 工作流模板里加一条硬规则——凡超过 300 行的 AI 提交，必须附带一份半页纸的“意图工件”（改动目标、架构取舍、放弃的备选方案、验证证据与回滚方式），没有意图工件不予合入。</p><h2>六、创业防线与团队防过劳：垂直工作流护城河与可持续配速</h2><p>面对台下大批来自 SIERRA Ventures 生态的创业公司 CEO 和高管，Mike Krieger 在收尾阶段给出了两条极其清醒的生存忠告。第一条关于竞争护城河：创业团队千万别幻想在通用基础模型规模上和基础实验室正面硬刚，那是百亿美元级算力俱乐部才玩得起的重资本游戏；初创公司真正能筑起厚墙的地方，是深入特定行业的垂直工作流——啃下那些大厂没精力碰的脏数据对接、合规审批流、行业专属验收标准与深层客户关系。</p><p>第二条则来自这位老牌硅谷产品掌门人的切身警示：可持续配速（Sustainable Pacing）。2026 年的前沿 AI 赛道节奏快得近乎残酷，每周都有新模型、新框架、新竞品冒出来，极容易把整个研发团队拖进 24 小时连轴转的焦虑冲刺里。</p><p>Krieger 提醒在座的所有管理者：这是一场以五年、十年计的马拉松，不是两个月的黑客松。真正优秀的领导者不仅要会给团队加压提速，更要懂得在狂飙期主动踩出休整节拍、帮核心骨干挡住无意义的噪音，因为一个被过劳燃尽的团队，就算手里握着最强的 AI 工具，也注定跑不到终点。</p>
+    <ul><li>按“六个月后的模型”做产品：Anthropic Labs 孵化 Claude Code 和 MCP 的核心秘诀，是押注下一代模型即将解锁的交互形态，而不是花半年时间写临时脚手架去补今天模型的短板。</li><li>无行政经理的“两周押注小组（Bet Pods）”：每个方向由“押注负责人（Bet Lead）”担任直接责任人，名下零汇报下属，以两周为周期硬核复盘“坚持还是转向”，快速砍掉死胡同项目。</li><li>人随产品一起毕业（Move the Team With the Product）：根治传统大厂实验室沦为“养老院”或交接烂尾的通病，孵化成功的项目直接连同创始小队一起整体并入核心产品线。</li><li>戒掉“小任务思维（Small Ask Habit）”：Krieger 亲测在周末让 Claude 自主把几十万行代码从 Python 移植到 TypeScript，主张前沿构建者必须学会对 AI 下达“不讲理的端到端大委托”。</li><li>用“意图工件（Artifacts of Intent）”攻克人类理解瓶颈：AI 动辄生成数千行 PR，团队强制要求附带清晰的架构说明与权衡文档，让人类审查从“读代码行”升维到“审决策意图”。</li><li>创业防线与团队续航：初创公司切忌和基础模型实验室硬拼裸模型规模，真正的壁垒在深度垂直工作流；同时领导者必须在狂飙周期里主动为团队设防，避免核心骨干过劳燃尽。</li></ul><p>Mike Krieger 这 27 分钟，每一句都像在拿手术刀切开传统科技公司的管理脂肪。我印象最深的是“意图工件（Artifacts of Intent）”这个概念——太精准了。过去半年凡是重度用 Agent 写代码的团队都撞上了同一堵墙：以前一天写两百行代码，同事花十分钟就能审完；现在 Agent 二十分钟交上来三千行改动，审查者根本看不完，最后要么卡死合入队列，要么闭着眼点通过。
+
+要求 Agent 在交代码的同时，同步交出一份讲清“动了哪些边界、否掉了哪两个备选方案、哪些不变量必须成立、怎么验证没破坏老逻辑”的意图工件，瞬间就把审查重新拉回人类擅长的维度。再加上“按半年后的模型做产品”和“人随产品毕业”这两条组织铁律，哪怕你带的只是一个五人小团队，明天早上就能直接抄作业落地。</p>
+    
+  </article></main></noscript></div>
+  </body>
+</html>

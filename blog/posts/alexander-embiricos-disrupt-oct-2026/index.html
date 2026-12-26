@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>聊天框之后是什么？OpenAI Alexander Embiricos 详解 Dots、分级权限与结果委派 — 刘安宇</title>
+    <meta name="description" content="OpenAI 企业产品与 Dots / Codex 产品主理人 Alexander Embiricos 在 TechCrunch Disrupt 2026 直言：一问一答的聊天框正在退居二线，真正接棒的是跑在独立云算力上、连通数千应用、具备分级权限护栏的常驻“主动智能” Dots。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/alexander-embiricos-disrupt-oct-2026/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="聊天框之后是什么？OpenAI Alexander Embiricos 详解 Dots、分级权限与结果委派 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/alexander-embiricos-disrupt-oct-2026/">
+    <meta property="og:description" content="OpenAI 企业产品与 Dots / Codex 产品主理人 Alexander Embiricos 在 TechCrunch Disrupt 2026 直言：一问一答的聊天框正在退居二线，真正接棒的是跑在独立云算力上、连通数千应用、具备分级权限护栏的常驻“主动智能” Dots。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/alexander-embiricos-disrupt-oct-2026-3.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BVus3jZw.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-D1gxGhfs.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-Dn_EKdlM.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>聊天框之后是什么？OpenAI Alexander Embiricos 详解 Dots、分级权限与结果委派</h1><p>刘安宇 · 2026.10.16</p>
+    <p>OpenAI 企业产品与 Dots / Codex 产品主理人 Alexander Embiricos 在 TechCrunch Disrupt 2026 直言：一问一答的聊天框正在退居二线，真正接棒的是跑在独立云算力上、连通数千应用、具备分级权限护栏的常驻“主动智能” Dots。</p><p>聊天框统治了过去三年的 AI 交互，但它有一个天然死穴：你不敲回车，它就永远原地发呆。在 TechCrunch Disrupt 2026 的 36 分钟专访里，OpenAI Dots 与 Codex 产品主理人 Alexander Embiricos 系统拆解了“后聊天框时代”的产品蓝图。核心转向非常清晰：以 Dots 为代表的“主动智能（Active Intelligence）”不再寄生在用户本机浏览器标签页里，而是拥有独立云端算力环境、直连数千个个人与办公应用，在后台 24/7 推进多步任务。为了解决常驻 Agent 带来的安全焦虑，OpenAI 把权限细拆为“只读上下文”与“修改状态动作”的分级边界，并指出决定普及率的从来不是跑分高出两分，而是可追溯的操作透明度与用户信任。最终，软件设计的核心指标将从“帮人少点几下鼠标”彻底切换到“帮人清晰定义目标、护栏与验收节点”。</p>
+    <a href="https://www.youtube.com/watch?v=1pqxcQJImgY">What Comes After the Chatbot? OpenAI’s Alexander Embiricos on Dots and AI Agents | Disrupt 2026</a>
+    <h2>一、聊天框的隐形天花板：为什么“主动智能”必然接棒</h2><p>回头看 2023 到 2025 年，ChatGPT 的对话输入框几乎成了整代 AI 产品的默认皮肤。但 Alexander Embiricos 在 Disrupt 舞台上一针见血地指出，聊天框本质上是一种高度被动的交互形态：它要求人类先记住自己要做什么、把零散背景复制粘贴进对话框、盯着光标等它吐完字，再手动把结果搬回邮件、表格或代码库。只要人一合上笔记本，AI 的大脑就瞬间停摆。</p><p>OpenAI 推出 Dots，押注的正是从“被动应答”跨入“主动智能（Active Intelligence）”的拐点。所谓主动，不是让 AI 没事给你发骚扰推送，而是让 Agent 能够围绕你长期关心的工作目标，在后台持续监听状态变化、拆解多步子任务、跨应用收集证据，并在合适的时间把整理好的阶段成果或待批方案端到你面前。</p><p>这背后的产品心智变化非常剧烈。在聊天框时代，用户是“司机兼搬运工”，AI 只是副驾驶座上的参谋；到了 Dots 时代，用户更像带团队的主管，早上起来看到的不是一张空白输入框，而是几个已经跑完初稿、拉好数据、标出风险项的工作单。真正把人类从琐碎上下文切换里解放出来的，从来不是回话更快的聊天机器人，而是不需要你每分钟盯着也能稳步推进的常驻搭档。</p><p>更深一层的差别在于任务启动的触发器。聊天框只能响应“人想起来去问”的显式请求，而现实工作中大量高价值事务其实是事件驱动的——一封加急客户邮件进来、一份合同版本更新、某个看板指标异常波动，或者每周五固定的周报汇总。Dots 把事件触发和长期目标结合起来，意味着 Agent 能够在问题刚露头时就自动启动排查并备齐材料，把原本靠人脑死记硬背的跟进成本彻底卸掉。</p><h2>二、独立云算力加数千应用连接器：为什么 Agent 不能寄居在本地浏览器里</h2><p>过去不少团队尝试过用浏览器插件或本地脚本拼装个人 Agent，但跑起来总是磕磕绊绊：电脑一休眠任务就断、切个 Wi-Fi 会话就掉、同时开三个任务就把本机内存吃满，更别提跨十几个 SaaS 系统维持稳定的鉴权状态。Embiricos 解释了 Dots 在架构上下的硬功夫——给每个常驻 Agent 配齐独立的云端算力环境，而不是把它塞在用户脆弱的本地标签页里。</p><p>独立云环境带来的不只是 24/7 不掉线，更是执行边界的质变。Agent 在云端拥有自己的运行沙箱、持久化上下文和统一托管的应用连接层，能够跨数千个个人与企业级应用串联多步工作流：从读取日历与邮件线索、拉取 CRM 和工单记录，到整理文档、触发研发或运营动作，全链路都在云端异步完成，不会抢占用户的本地鼠标键盘。</p><p>对企业客户而言，这套云端托管架构还顺手解决了一个头疼的治理难题。过去员工私下在自己电脑上装五花八门的本地 Agent 插件，IT 和安全部门根本看不见数据流向哪里、调了什么接口；把执行环境收拢到受控的云端沙箱与标准化应用连接器里，企业才能在统一平面上做审计、吊销令牌和限流管控。</p><p>工程分水岭：本地插件式 Agent 适合极客尝鲜，真正能扛住全天候并发和企业合规审计的，一定是自带云端沙箱与托管连接层的云原生 Agent。</p><h2>三、分级权限边界：把“只读上下文”和“修改外部状态”彻底切开</h2><p>常驻 Agent 面临的最大落地阻力，是所有人心里共同的恐惧：它在我睡觉的时候，会不会顺手把一份没校对完的报价单发给大客户，或者把生产数据库里的记录改乱？Embiricos 在访谈里给出的工程答案非常扎实——不要把权限做成“全关”或“全开”的二元开关，而必须建立精细的分级权限边界（graduated permission boundaries）。</p><p>这套分级设计最核心的一刀，切在“只读上下文获取”与“主动改写外部状态（state-mutating actions）”之间。读取邮件、检索文档、归纳会议纪要、在沙箱里跑分析并起草回复，这些动作本身不产生不可逆的外部后果，可以放心交给 Agent 在后台高速自动完成；而一旦涉及对外发送消息、提交代码合并、修改账单审批或删除记录，系统就会按用户预设的权限等级拉起确认闸门。</p><p>更聪明的地方在于，权限边界不是一成不变的死规则，而是随信任积累逐步放开的滑动条。新接入一条工作流时，你可以把所有写操作都设成“必须人工点确认”；跑顺两周、确认 Agent 的判断稳定可靠后，再把低风险的内部通知或草稿归档升格为自动执行，同时把涉及资金和对外沟通的动作永久锁在人工审批线上。</p><ul><li>读写硬隔离：只读检索与草稿准备默认放行，外部状态变更按风险等级触发审批</li><li>按工作流校准：不同业务线独立配置自主度，避免“一刀切”带来的过度放权或过度打扰</li><li>渐进式信任阶梯：先跑稳“草稿—确认”闭环，再按真实准确率逐步放开低风险写权限</li></ul><h2>四、信任与隐私才是真正门神：为什么跑分赢了也不一定有人敢用</h2><p>AI 圈子有个老毛病：每发一次新模型，大家就盯着榜单上的百分位吵得不可开交。Embiricos 在 Disrupt 上泼了一盆很实在的冷水——在常驻个人与企业 Agent 这个赛道，决定 mainstream 用户愿不愿意把收件箱、日历、文档和业务系统接进来的，早就不是“谁在数学基准上多拿两分”，而是安全架构、行为透明度和长期攒出来的信任感。</p><p>这不难理解。聊天机器人时代，你只把想问的那两段话粘给模型，边界清晰可控；可一旦进入 Dots 这种持久化 Agent 形态，系统需要长期接触你的个人偏好、客户往来和项目上下文。只要用户对“我的数据去了哪”“它刚才到底调了哪些接口”“出了错能不能一键撤回”有一丝含糊，再聪明的模型也会被拦在企业安全评审门外。</p><p>因此，透明度不能做成事后翻日志的极客功能，而必须长在主界面的呼吸感里：Agent 读了哪几份文件、基于什么证据得出结论、准备调用哪个外部动作，都得清清楚楚摊在明面上。谁把安全与隐私当成事后补丁，谁就只能留在极客圈自嗨；谁把可解释的操作轨迹和严密的数据隔离做成产品一等公民，谁才能拿下真正的大众与企业存量市场。</p><h2>五、从“工具使用”到“结果委派”：企业软件交互范式的彻底重写</h2><p>过去二十年，SaaS 行业和消费级 App 的设计教科书只有一条黄金法则：减少操作摩擦，帮人类把十步点击压缩成三步，把表单做得更顺手，把看板排得更好看。Embiricos 认为，当 Agent 成为实际执行者，这套围绕“人类点击路径”建立起来的设计体系正在整体过时，取而代之的是“结果委派（outcome delegation）”。</p><p>两种范式下的软件形态几乎完全不同。在工具时代，软件卖的是界面和功能按钮，用户必须学会一套复杂菜单，亲手把每一步点完；在结果委派时代，用户不再关心工具栏藏在哪一层，他们只需要说清楚三件事——我想要什么最终结果（goals）、过程中绝不能碰哪些红线（guardrails），以及在哪些关键节点必须停下来让我验收（review checkpoints）。</p><p>这种变化不仅重塑 OpenAI 自己的 Dots 和 Codex，也在倒逼整个下游软件生态重新站队。那些靠复杂界面锁死操作习惯、却不提供干净结构化接口和明确状态回执的传统软件，会在 Agent 时代变得极其笨重；相反，天生具备清晰 API 语义、可验证状态快照和友好验收视图的软件，会迅速成为 Agent 生态里的首选底座。</p><h2>六、从 Codex 到 Dots：给构建者的异步 Agent 落地检查表</h2><p>Embiricos 同时掌管 Codex 与 Dots 两条产品线，绝非巧合。软件工程是异步 Agent 最先跑通的试验田——开发者早就习惯了提一个 Issue、让后台 Agent 在独立沙箱里写代码跑测试、最后提一个 Pull Request 等人 Review。Dots 所做的，本质上是把这套在代码世界被验证过的“异步委派 + 沙箱执行 + PR 式验收”骨架，推广到了销售、法务、运营和个人事务等更广阔的非代码领域。</p><p>对正在开发垂直行业 Agent 的团队来说，这场访谈给出了极具实操性的三条设计准绳。第一，别把用户绑在聊天框前傻等进度条，把耗时超过十秒的多步任务默认做成后台异步作业，配合清晰的状态流和完成通知；第二，为每类核心业务设计类似 Git Diff 的“变更预览卡”，让非技术用户也能在三秒内看懂 Agent 打算改动什么，而不是去读两千字的解释文本；第三，从第一天就把失败回滚和权限降级写进状态机，把“出错后怎么体面收场”当成核心体验来打磨。</p><p>归根结底，后聊天框时代的胜负手不在谁的 Agent 看起来更像科幻电影里的全能管家，而在谁能把委派成本压到最低、把失控风险关进笼子，让普通人每天早上醒来都放心把十件真事交出去。</p><p>把 Git 的 Pull Request 思路搬进非代码业务：让 Agent 后台干活、前端只呈递一张三秒可读的“变更对比卡 + 一键批准/回滚”，这是目前最抗打的人机协作形态。</p>
+    <ul><li>范式切换：“主动智能（Active Intelligence）”接棒被动聊天框，Dots 无需人工反复提示即可在后台持续推进待办。</li><li>独立云端底座：给 Agent 配齐专属云算力环境并打通数千个人与企业应用，才能让多步任务端到端跑完而不卡在本地断网。</li><li>分级权限护栏：把“只读上下文获取”与“改写外部状态（发邮件、改代码、动账单）”严格切分，允许用户按工作流微调自主度。</li><li>信任即准入门槛：当 Agent 长期持有个人与企业上下文，安全架构、操作留痕和隐私边界比模型跑分更能决定留存。</li><li>交互重构为“结果委派”：企业软件不再只优化人工操作路径，而是围绕目标声明、护栏配置与人类验收检查点重新设计。</li><li>Codex 到 Dots 的同源演进：先在软件工程里验证异步后台委派，再把这套交互骨架复制到全场景知识工作。</li></ul><p>听 Alexander Embiricos 聊 Dots，最值得产品经理和工程师反复琢磨的，不是“后台自动跑任务”这个听起来很酷的概念，而是他对“权限分层”和“验收节点”的克制。过去两年市面上死掉了一大批主打全自动的 Agent Demo，死因几乎一模一样：要么权限给得太死、什么都干不了，要么一把梭给满权限、发错一封客户邮件就把用户吓跑了。
+
+把“读”和“写”彻底拆开，让 Agent 先在只读权限下把调研、对比、草稿和变更方案全部准备好，只在真正改写外部世界的那一瞬间停下来等人拍板，这其实是眼下最稳妥也最能跑出真实留存的工程甜点。做产品时别迷信一步到位的全自动，把“人机交接的那一厘米”设计得清爽、可控、可回滚，用户才敢把真活交给你。</p>
+    
+  </article></main></noscript></div>
+  </body>
+</html>
