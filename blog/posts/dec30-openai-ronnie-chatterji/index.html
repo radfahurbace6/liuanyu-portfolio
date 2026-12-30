@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>按 token 算最便宜的模型，为什么可能最贵 — 刘安宇</title>
+    <meta name="description" content="OpenAI 首席经济学家 Ronnie Chatterji 做客 a16z，用“真实成本”把返工时间放回账本。把 OpenAI 12 月的企业数据与一组对照算式并排看，才能分清用量增长和真实回报。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/dec30-openai-ronnie-chatterji/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="按 token 算最便宜的模型，为什么可能最贵 — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/dec30-openai-ronnie-chatterji/">
+    <meta property="og:description" content="OpenAI 首席经济学家 Ronnie Chatterji 做客 a16z，用“真实成本”把返工时间放回账本。把 OpenAI 12 月的企业数据与一组对照算式并排看，才能分清用量增长和真实回报。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/dec30-openai-ronnie-chatterji-2.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-BBBWrI8G.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-JSjpWO5s.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-Dn_EKdlM.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>按 token 算最便宜的模型，为什么可能最贵</h1><p>刘安宇 · 2026.12.18</p>
+    <p>OpenAI 首席经济学家 Ronnie Chatterji 做客 a16z，用“真实成本”把返工时间放回账本。把 OpenAI 12 月的企业数据与一组对照算式并排看，才能分清用量增长和真实回报。</p><p>OpenAI 首席经济学家 Ronnie Chatterji 做客 a16z，讨论企业 AI 究竟如何转化为真实价值。他把视角从“普及广度”转向“使用深度”，对照 OpenAI 12 月的企业报告可以看到：前沿企业与一般企业的人均输出 token 差距已扩至 8.1 倍，智能体占比升至 76%。文中重点拆解了他提出的“真实成本”概念，并用一组假设算式演示：当人类返工成本足够高时，token 贵十倍、准确率更高的模型反而总成本更低；反之，若存在廉价自动化校验，便宜模型才重新占优。文章最后回到跨岗位任务、课堂考核与会议问责，给出从用量表走向损益表的三项核验。</p>
+    <a href="https://www.youtube.com/watch?v=9x7_Epl8c2c">What Is AI Worth at Work? (ft. OpenAI Chief Economist Ronnie Chatterji)</a>
+    <h2>为什么经济学家先看使用深度，而不是普及率</h2><p>在 Tim Roughgarden 与 Scott Kominers 主持的这期 a16z 访谈里，OpenAI 首席经济学家 Ronnie Chatterji 讲了自己进入 AI 的顺序。他在加州大学伯克利分校读商业与公共政策博士，在杜克大学任教，后来在白宫与美国商务部参与《芯片与科学法案》落地。和多数从软件产品接触大模型的人相反，他先从半导体、大额前期资本与国家安全交汇的“深科技”看清了这件事的体量，才反过来追问：这些算力在企业里到底值多少钱？</p><p>当主持人把问题拉回“现在是不是泡沫、基础设施有没有建过头”时，Chatterji 提出了一个经常被跳过的中间环节。技术本身不会自动变成宏观生产率，它必须穿过组织和公司。许多怀疑者盯着采用广度，觉得并非每个人都天天在用；在他看来，更值得看的其实是采用深度——少数已经把流程接进去的公司，和排在中间的公司之间正在拉出一条越来越宽的缝。</p><p>把这段访谈与 OpenAI 12 月 15 日发布的企业报告《AI use is accelerating. So is the gap between companies.》对照着读，这条缝有了具体刻度。报告按“每位活跃用户的月均输出 token”将符合条件的企业客户排序：排在中位数附近的一般企业在过去一年里用量翻倍以上，达到 2025 年 9 月基线的 2.5 倍；但排在前 10% 的前沿企业已经冲到约 19.9 倍。两者差距在半年内从 5 月的 4.9 倍扩大到 11 月的 8.1 倍。</p><p>推动用量跳升的不是问答聊天，而是智能体产品。OpenAI 报告统计，包括 ChatGPT Work、Codex 与 Dots 在内的智能体产品，在企业输出 token 中的占比一年前还只有 3%，2026 年 5 月升到 38%，到 11 月已达到 76%，在所统计的每个行业都超过一半，其中金融保险约 62%，制造业达到 82%。</p><p>读到这里必须先划一条证据边界。OpenAI 公布的是一套平台遥测指标：它统计的是符合条件的企业客户在自家产品上生成的输出 token，而不是审计后的利润表，也不能直接代表整个软件市场的全貌。输出字数增加能证明任务变重、调用变深，却还没有回答多出来的这些 token 究竟省了多少工时、带来了多少净回报。</p><h2>“真实成本”：把八九成准确后面的返工算进单价</h2><p>访谈里最适合拿来做采购尺子的，是 Chatterji 团队正在推的一个概念，叫“真实成本”（real cost）。他说，真正在一线跑业务的企业创始人很少追着问某个公开榜单高了几分，他们只关心一件事：这个模型能不能把这份活干完？现实里大量任务卡在一个尴尬区间——AI 能把八成或九成做对，剩下的那一两成错误，需要人花多少时间去发现、核对、修补并把工作收尾？</p><p>把这部分返工时间折算成人工成本加回去，很多基于“每百万 token 报价”的直觉就会倒转。一个按 token 计费极便宜的模型，只要在复杂任务上多留下一批隐蔽错误，最后花在人身上的复核与返工账单，就可能轻易吞掉它省下的全部接口费用。</p><p>为了把这道账算透，下面构造一组纯假设的对照示例。数字专为方便口算设定，不对应任何模型的公开价格或企业实测数据。假设某团队每周要处理 100 份复杂业务核查（例如供应商合同条款比对或财务差异复核）。人工时薪按 120 美元（每分钟 2 美元）计：一份完全合格的草稿仍需人工 10 分钟抽检签字；一份存在实质错漏的草稿，定位错误、改写与二次核对合计要耗掉 60 分钟（即多出 50 分钟返工）。</p><p>模型 A 单价低廉，每份任务 API 费用 0.5 美元，100 份只花 50 美元；但它一次做对的比例是 80%，有 20 份需要返工。人工耗时为 80×10 + 20×60 = 2,000 分钟，折合人工成本 4,000 美元，加上接口费，真实总成本为 4,050 美元（单份 40.5 美元）。模型 B 的 token 账单贵十倍，每份 API 费用 5 美元，100 份要 500 美元；但它能把一次做对的比例拉到 95%，只有 5 份需要返工。人工耗时降为 95×10 + 5×60 = 1,250 分钟，人工成本 2,500 美元，加上接口费，真实总成本为 3,000 美元（单份 30 美元）。账单贵十倍的模型，真实成本反而低了 1,050 美元。</p><p>再把其中一个前提改掉，这道算式会给出完全相反的提醒。如果任务换成了带完整单元测试的代码重构或字段格式校验，机器能在 2 分钟内自动发现错误并触发重试，不需要昂贵的人工逐行排查，那么那 20 份错件的返工成本会骤降，便宜的模型 A 就会重新赢回来。决定该买贵模型还是便宜模型的，从来不只是每 token 报价，而是每一处错误被揪出来的检验成本。</p><h2>为什么差距在半年里拉大到八倍：连接、技能与小桌培训</h2><p>为了弄清组织内部究竟怎么跨过门槛，Chatterji 做了一件起初连他自己都觉得反直觉的事：把 OpenAI 当成单一田野样本，像民族志学者一样做参与式观察。他提到，2025 年 11 月前后，智能体工作流先在 OpenAI 的技术部门迅速铺开，几个月内就全面切换；而市场、财务、人力等非技术部门，哪怕身处专家环绕、工具现成的环境里，也花了大约四到六个月才追到相近的使用水平。他常用这段内部时间差给外部企业做预期校准——连工具制造者自己都走了半年，外部公司更不可能靠发一封全员邮件完成转型。</p><p>把访谈里的三项一线观察和 12 月 15 日报告里的数据拼起来，能看到前沿企业到底做对了哪几件并不花哨的事。第一项是高层牵头的变革管理。Chatterji 说自己评估一场企业客户会议会不会有下文，先看桌上坐着的最高级别负责人是谁——年轻员工往往本来就熟悉工具，真正卡住组织的，是没人拍板把旧流程改掉。</p><p>第二项是按岗位分组的小桌培训。百人大课上讲通用提示词技巧，坐在后排的人一边回 Slack 一边听，只要卡在 VPN、权限或环境配置的一步，整节课就掉队了。Chatterji 自己收获最大的培训，是七八个岗位相近的人围着一张小桌，由熟悉该业务的工程师逐一排查设置、帮大家把具体工作流装起来。</p><p>第三项直接写在 OpenAI 的使用数据里：插件连接（plugins）与可复用技能（skills）。Chatterji 提醒，对许多大公司而言，AI 至今仍是孤立的对话框，根本拿不到组织内部的上下文。12 月的报告量化了这层差距：OpenAI 内部近 90% 的员工经常使用连接内部系统与数据的插件，前沿企业这一比例为 23%（是一般企业的 4 倍）；几乎全部 OpenAI 员工都在使用保存复用指令的技能，前沿企业为 42%（是一般企业的 3 倍）；浏览器与电脑操作工具在 OpenAI 内部超过 75%，前沿企业为 15%，一般企业只有 2%。</p><p>Chatterji 在访谈里刻意加了一句经济学家的免责声明：这些是数据里跳出来的特征，还不能直接当成严格的因果结论——也许本来就擅长流程治理的公司，更容易同时接上插件和写好技能。但即便只当成检查清单，它们也比“全员买齐许可证”具体得多。</p><h2>四成多跨界任务：分工是在被替代，还是边界变薄？</h2><p>谈到组织形态会怎么变，Chatterji 抛出了一个来自隐私保护分类器的实证数字：把用户在工作中使用 AI 的任务与职业标准任务库（IWA）匹配后，大约 43% 的任务落在当事人正式岗位说明书之外。财务分析师、市场人员、HR 正在用工具伸手去做原本属于隔壁部门的活。</p><p>这并不自动等于“某个部门要被另一个部门吞掉”。Chatterji 举了自己团队的例子：OpenAI 的经济研究团队如今搭建了大量内部网页，但这些网页原本就不在公司专业设计团队的排期之内，过去只是因为开发门槛太高而被放弃了。现在研究团队能先做出可交互原型，再和设计师对齐，跨部门沟通里最耗时的“用嘴描述界面”被压缩了。</p><p>从经济学上看，这里面藏着两种方向相反的力量。一方面，原型和草稿成本暴跌，会让原本不存在的增量工作被做出来，部门之间的摩擦墙变薄；另一方面，某些核心职能也可能借机吸纳相邻岗位的任务，在组织里获得更大话语权。究竟哪一股力量占上风，取决于公司是否有无限多的待做需求，还是只盯着固定存量削减人头。</p><p>在公司规模上，Chatterji 同样拒绝下单一结论。OpenAI 的数据显示，每月大约有 400 万人借助 ChatGPT 筹备创业或开展创业相关工作。AI 不仅用来头脑风暴，也开始替创业者跑繁琐的表单和筹备动作，甚至成了许多人第一次敢开口请教的“外部专家”——Chatterji 提到他早年的一项全美调查发现，大多数有创业想法的普通人从未向陌生人征询过意见。</p><p>小团队确实能在资金紧张时用更少人手启动，正如 Kominers 补充的，在成长曲线的早期，更少的固定成本让人能先跑通原型；但当企业手握资本、能力边界外扩时，它也可能顺势进入过去做不了的新市场，反而变得更大。平均公司规模会变小还是变大，在理论和经验上都还是开放题。</p><h2>当分析与执行变便宜，课堂和会议室还考什么</h2><p>访谈后半段转到教育与团队管理，这两件事在 Chatterji 和 Kominers 眼里其实是一体两面。对于低龄学生，Chatterji 用了计算器的类比：在掌握基础算术和分数除法之前，不能直接把步骤交给机器，否则孩子缺乏底层直觉，将来根本看不出 AI 什么时候在过度泛化或胡说八道。不过何时引入工具没有全国统一答案，美国的分散式学区正好提供了一个长期试错场。</p><p>到了商学院与职场阶段，两人的标准立刻反转。Kominers 明确要求 MBA 学生用上所有最先进的工具，并按“拥有全部工具”的前提来提高评分标准——不用工具或不会批判性使用工具，都算不及格。Chatterji 也指出，传统的课后书面作业不再适合作为主要考核，课堂讨论、现场汇报和为结论辩护的比重必须抬高。</p><p>Kominers 用哈佛商学院的案例教学法描述了这种变化。过去上课前两分钟，教授得把案例背景和核心数字写在黑板上，把大家拉到同一起跑线，再用半小时讨论梳理基本脉络；如今学生前一天晚上就能借助 AI，花十五分钟从五个不同角度拆解同一份案例，第二天一进教室就能直接进入最硬核的逻辑交锋。</p><p>同样的变化已经落在 Chatterji 自己的会议室里。过去一名年轻研究者把十六份数据集拼在一起跑完回归，已经足以令人赞叹；如今数据和回归本身变便宜了，甚至靠语音就能跑出来。他发现自己对“一墙数字和漂亮公式”的权重在下降，每次开会真正想听的第一句话变成了：看完这些，你到底建议我们做什么？你愿不愿意为这个判断负责？</p><p>执行变便宜以后，问责并没有随之自动化。模型可以准备十套方案，但站在白板前让同事愿意跟着一起押注的，依然是那个对数字真伪和取舍后果负全责的人。</p><h2>从 token 用量表到损益表，还缺哪三项核验</h2><p>OpenAI 12 月 15 日的报告列出了几起醒目的企业案例：Asana 用最多四个并行 Codex 智能体，将原本预计五年的测试系统迁移压缩到约两周；纽约梅隆银行（BNY）法务团队用智能体对照政策与监管变化审核每年三千多份供应商协议，审阅时间缩短 75%；Amplitude 让持续运行的智能体分析用户行为并在夜间提出产品改进方案，把原本需要一个月的小步迭代压到一两天。这些案例说明，当任务边界清晰、上下文完备时，智能体确实能改写交付节拍。</p><p>但把访谈和报告并排放在桌面上，仍能看到一块空白。OpenAI 的遥测能证明前沿企业的输出 token 是普通企业的八倍，能证明智能体占比升到了 76%，却无法替客户回答最关键的财务问题：多出来的输出里，有多少被真实业务采纳，有多少变成了隐蔽的复核队列，又有多少因为缺少权限和治理边界而在 2027 年被迫返工或叫停？</p><p>这也是为什么 Chatterji 提出的“真实成本”比“8.1 倍用量差”更值得带回自己的团队。评估 AI 在工作里到底值多少钱，不能只盯着供应商仪表盘上的 token 曲线，而要回到每一条具体流程的完整账本上，逐项核对下面三个问题。</p><ul><li>按“完成单价”而非“每 token 单价”选型：把接口费、人工抽检时间、返工耗时与自动化验证成本放在同一张表里比较模型。</li><li>盯住那 43% 跨岗位产出的后续维护：非技术部门自己搭出的网页、脚本与自动化，是真正缩短了交接，还是制造了一批无人负责的影子工具？</li><li>给持续运行的智能体配齐人审吞吐量：当输出翻倍增长时，最后一道拍板与问责环节是否同步升级，还是成了新的隐性瓶颈？</li></ul>
+    <ul><li>评估模型要算包含人工核对与返工在内的“真实成本”，而不是只看每 token 报价或公开榜单。</li><li>企业差距拉大的关键不在许可证数量，而在高层推动流程重构、岗位级小桌培训，以及插件上下文与可复用技能。</li><li>当分析和执行变便宜，稀缺的不再是“一墙数据”，而是能够承担后果的判断、验证与问责。</li></ul><p>听完这期访谈，我最想改的不是团队用的模型列表，而是我们记账的单位。过去比较两个方案，很容易只抄下接口价目表上的几分钱，却把后面半小时的排查和返工免费记在了员工头上。把“真实成本”放回桌面后，很多看似便宜的选择其实都在透支最贵的那样东西——一个懂业务的人的注意力。</p>
+    <h2>资料来源</h2><ol><li><a href="https://www.youtube.com/watch?v=9x7_Epl8c2c">What Is AI Worth at Work? (ft. OpenAI Chief Economist Ronnie Chatterji)</a></li><li><a href="https://www.usetranscribe.io/yt/9x7_Epl8c2c/ai-worth-at-work">a16z Frontier · Transcript (usetranscribe)</a></li><li><a href="https://www.youtube.com/shorts/qCQVQk_UkPI">a16z Clip · AI that’s 90% right can still cost you (&quot;real cost&quot;)</a></li><li><a href="https://openai.com/index/enterprise-ai-in-2027/">OpenAI · AI use is accelerating. So is the gap between companies.</a></li></ol>
+  </article></main></noscript></div>
+  </body>
+</html>
