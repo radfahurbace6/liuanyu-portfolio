@@ -10,6 +10,7 @@ NotebookLM        https://notebooklm.google.com/
 Claude            https://claude.ai/
 Orca              https://orca.dev/
 SpaceXSI          https://spacexsi.com/
+Independent       站点自绘几何罗盘图标（用于第三方与独立前沿实验室专栏）
 
 取自 Lobe Icons 1.107.0   https://github.com/lobehub/lobe-icons
 Anthropic、Claude Code、Codex、Meta、Nano Banana、Notion、NVIDIA、OpenAI

@@ -1,0 +1,189 @@
+/media/pelican/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/pelican/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/pelican/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/pelican/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/pelican/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/pelican/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/media/gemini-promo/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/gemini-promo/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/gemini-promo/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/gemini-promo/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/gemini-promo/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/gemini-promo/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/media/circular-quay/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/circular-quay/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/circular-quay/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/circular-quay/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/circular-quay/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/circular-quay/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/media/wafer-fab/1440p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/wafer-fab/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/wafer-fab/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/wafer-fab/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/wafer-fab/1440p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/wafer-fab/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/wafer-fab/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/wafer-fab/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/media/the-feast/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/the-feast/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/the-feast/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/the-feast/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/the-feast/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/the-feast/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/media/sunset-station/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/sunset-station/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/sunset-station/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/sunset-station/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/sunset-station/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/sunset-station/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/media/last-train-shiomiura/1440p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/last-train-shiomiura/1080p60/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/last-train-shiomiura/720p30/*.ts
+  Content-Type: video/mp2t
+  Cache-Control: public, max-age=31536000, immutable
+
+/media/last-train-shiomiura/master.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/last-train-shiomiura/1440p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/last-train-shiomiura/1080p60/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/last-train-shiomiura/720p30/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+  Cache-Control: public, max-age=3600
+
+/media/last-train-shiomiura/preview-loop.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=604800
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=604800

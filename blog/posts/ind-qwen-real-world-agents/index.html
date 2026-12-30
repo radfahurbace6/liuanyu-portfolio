@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" style="background-color: #FAF9F5; color: #141413;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>云端闭源，端侧开源：通义千问为什么在 Qwen 4 划出两条轨？ — 刘安宇</title>
+    <meta name="description" content="阿里云首次把云栖大会搬到阿姆斯特丹，通义千问研究科学家郭旭东在现场勾勒出从“问天气”走向真实世界智能体的路线图。随后落地的 Qwen 4 用行动交出了一道分叉题：旗舰 Qwen4-Max 留在云端 API，而 Apache 2.0 留给了 35B 端侧小模型。">
+    <link rel="canonical" href="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/ind-qwen-real-world-agents/">
+    <link rel="alternate" type="application/rss+xml" title="刘安宇的 AI 观察笔记 · LIUANYU" href="/liuanyu-portfolio/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="云端闭源，端侧开源：通义千问为什么在 Qwen 4 划出两条轨？ — 刘安宇">
+    <meta property="og:url" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/posts/ind-qwen-real-world-agents/">
+    <meta property="og:description" content="阿里云首次把云栖大会搬到阿姆斯特丹，通义千问研究科学家郭旭东在现场勾勒出从“问天气”走向真实世界智能体的路线图。随后落地的 Qwen 4 用行动交出了一道分叉题：旗舰 Qwen4-Max 留在云端 API，而 Apache 2.0 留给了 35B 端侧小模型。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://radfahurbace6.github.io/liuanyu-portfolio/blog/stills/ind-qwen-real-world-agents-1.jpg">
+    
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
+      />
+    </noscript>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF9F5' stroke='%23141413' stroke-width='4'/%3E%3Cg fill='%23D97757' transform='translate(50,50)'%3E%3Cellipse rx='6.5' ry='21' transform='rotate(14) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(76) translate(0,-19)'/%3E%3Cellipse rx='6' ry='20' transform='rotate(138) translate(0,-19)'/%3E%3Cellipse rx='6.5' ry='21' transform='rotate(194) translate(0,-19)'/%3E%3Cellipse rx='5' ry='19' transform='rotate(256) translate(0,-19)'/%3E%3Cellipse rx='6' ry='19' transform='rotate(316) translate(0,-19)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>html,body{color:#141413;background-color:#faf9f5;margin:0;padding:0}</style>
+    <script type="module" crossorigin src="/liuanyu-portfolio/assets/blog-2UrXvi8q.js"></script>
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-react-B2IVsvx5.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/vendor-icons-hDbO1EBo.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/preload-helper-CKWLj5nn.js">
+    <link rel="modulepreload" crossorigin href="/liuanyu-portfolio/assets/blog-index-BBuq2SAs.js">
+    <link rel="stylesheet" crossorigin href="/liuanyu-portfolio/assets/blog-DdrlV_GJ.css">
+  </head>
+  <body style="margin: 0; background-color: #FAF9F5; color: #141413;">
+    <div id="blog-root"><noscript><main style="max-width:44rem;margin:auto;padding:1rem;line-height:1.8;overflow-wrap:anywhere"><article><a href="/liuanyu-portfolio/blog/">返回所有文章</a>
+    <h1>云端闭源，端侧开源：通义千问为什么在 Qwen 4 划出两条轨？</h1><p>刘安宇 · 2026.11.09</p>
+    <p>阿里云首次把云栖大会搬到阿姆斯特丹，通义千问研究科学家郭旭东在现场勾勒出从“问天气”走向真实世界智能体的路线图。随后落地的 Qwen 4 用行动交出了一道分叉题：旗舰 Qwen4-Max 留在云端 API，而 Apache 2.0 留给了 35B 端侧小模型。</p><p>通义千问在阿姆斯特丹勾勒了从云端到笔记本的 Qwen 4 智能体版图，并在随后用行动划出清晰双轨：以 2.4T 主干 + 328B n-gram 查表层打造的 Qwen4-Max 留在云端 API 商业化，而 35B-A3B 则以 Apache 2.0 守住本地开源生态。真正考验这套双轨策略的，是思考延迟与后续档位的开放边界。</p>
+    <a href="https://www.youtube.com/watch?v=LSysmsQfNHE">Xudong Guo: Qwen: Towards Real-World Agents | Apsara Conference Amsterdam 2026</a>
+    <h2>阿姆斯特丹的一页幻灯片，和它提前泄露的分层结构</h2><p>2026 年 10 月 29 日，阿里云把 Apsara（云栖）大会首次搬进阿姆斯特丹的贝尔拉格证券交易所。对欧洲开发者而言，通义千问核心研发团队面对面拆解路线图并不常见。研究科学家郭旭东在演讲尾声打出了一页写着“Qwen4 Series Coming Soon”的幻灯片，把即将到来的第四代家族分装在三个方格里：旗舰 Qwen4-Max、面向云端效率与均衡吞吐的 Qwen4-Flash 与 Qwen4-Plus，以及专门留给本地开发者的 Qwen4-27B。</p><p>同场演讲还重申了此前 9 月杭州云栖大会写进书面路线图的长期坐标：在 Qwen 4 之后，Qwen 4.5 与 Qwen 5 预计将向 5 万亿至 10 万亿参数规模继续推进。但郭旭东收尾时落点并不在参数竞赛，而是一句非常务实的划分——AI 已经走过“顺手问一句天气”的阶段，真正的价值取决于它能否替人把现实工作做成，因此从云端机房到开发者手里的笔记本，模型必须提供不止一种尺寸与部署形态。</p><p>紧接着发生的几周，反而比演讲本身更能照见 Qwen 的真实节奏。现场曾有与会者转述阿里云 CTO 李飞飞一句“Qwen4 下周发布”，但真正落地时，11 月 11 日先在订阅制 Token Plan 与 QwenWork、Qoder 上开放预览，11 月 16 日正式发布 Qwen4-Max 按量付费 API；至于开源权重，直到 12 月 4 日，Qwen 才在 Hugging Face 悄然放出了首款 Apache 2.0 协议的 Qwen4-35B-A3B，而幻灯片上点名的 Plus、Flash 与 27B 截至年末仍在队列之中。</p><p>把演讲台上的“四档家族”和现实里“先闭源旗舰、后开源小模型”的先后顺序摆在一起，就能看出这场发布真正的转折点：通义千问不再把“全系同节奏开源”当成默认前提，而是开始把研究前沿与本地开发者生态拆成两条不同步、不同许可的轨道。</p><h2>2.4 万亿骨架与 3280 亿查表层：Qwen 4 的省算力赌注</h2><p>很多人盯着“5 万亿到 10 万亿”的远期路线图，却忽略了 Qwen 4 真正已经写进代码和模型卡里的架构转向。早在 2026 年 8 月 26 日，通义团队放出 Qwen3.8-Flash-Next 时，就在 GitHub 说明中写明它是“Qwen 4 架构的提前预览”，正如一年前的 Qwen3-Next 之于 Qwen 3.5。次日，llama.cpp 合并了对其的支持，内部代号直接叫作 qwen4exp。</p><p>这套架构的核心赌注，是把“记忆”和“计算”拆开摆放。以 Qwen3.8-Flash-Next 为例，总参数 125B，每个 Token 只激活 6B，却在主干之外外挂了一张 51B 的 n-gram 嵌入查表层，并把 Gated DeltaNet 线性层与 Qwen 稀疏注意力配对。常规内存里放查表层很便宜，真正烧算力的矩阵乘法只留给极少数被激活的专家参数。</p><p>三个月后发布的 Qwen4-Max 把同一套设计推到了数据中心尺度：主干仍保持 2.4 万亿总参数（与 Qwen3.8-Max 同级），每步仅激活 71B 参数——基础版激活量比上一代减少了约 25%——身旁再挂一张 328B 的 n-gram 嵌入表，并引入四路并行残差分支（Gated Residual）与 100 万 Token 原生上下文窗口，支持文本、图像与视频输入。</p><p>这个取舍在工程账本上立刻见效，也立刻暴露出另一侧的代价。定价上，Qwen4-Max 新加坡接口降到每百万输入 1.50 美元、输出 4.50 美元（比 Qwen3.8-Max 的 2 / 6 美元便宜四分之一），在独立评测 Artificial Analysis v5.0.2 上的单任务平均成本从 10.03 美元压到 3.27 美元；但在截至 12 月 28 日的 v5.1.1 评测中，它得分 39.4，仍明显落后于同期美系闭源旗舰（Claude Opus 5.6 为 65.2、GPT-6.3 Astra 为 61.5），而且因为默认开启高强度思考且输出冗长，单任务平均耗时约 24 分钟，几乎是同价位模型中位数 8.8 分钟的三倍。</p><h2>为什么 Qwen4-Max 关上了权重，而 35B-A3B 留在了 Apache 2.0？</h2><p>如果把视线往前推一个季度，更能看清通义千问在开源许可上的微妙转向。Qwen 3.8 一代曾经同时使用了三种不同的许可证：本地档 Qwen3.8-27B 采用最宽松的 Apache 2.0；架构预览 Flash-Next 采用 Qwen Community License 1.0，限制商业 API 与办公/编程助手免费套壳；而旗舰 Qwen3.8-Max 虽然以 Qwen3.8-2.4T-A95B 开放了权重，却附带了月活超 1 亿或年收入超 5000 万美元需单独签约的商业条款。</p><p>到了 Qwen 4，这道分级闸门被推得更干脆。官方发布说明只承诺“同血统的较小模型将继续开源”，至于 2.4 万亿主干的 Qwen4-Max，干脆不再释放权重，只在自家 QwenCloud、Token Plan（个人订阅月费 6 至 43 美元）、QwenWork 与 Qoder 内部流转。对一家同时背着云计算商业化考核和开源社区声望的大厂来说，这几乎是一道必然浮出水面的分岔。</p><p>我们可以做一组便于心算的示意对照，和阿里真实的云业务利润表无关：假设一个面向百万开发者的云厂商，开源 35B/27B 档本地模型，换来的是生态心智、终端编程工具适配以及开源框架的默认支持，几乎不直接分流高毛利的企业级 API 账单；而如果把刚训完的 2.4 万亿旗舰权重无门槛放出，第三方推理托管平台可能在一周内用更低价格转售同一份模型，把云厂商最核心的 Token Plan 和企业工作流溢价直接削平。</p><p>因此，12 月 4 日上线的 Qwen4-35B-A3B 才显得格外耐人寻味。它总参数 35B、每步仅激活 3B，保留了完整 104 万上下文窗口和视觉编码器，直接给出干净的 Apache 2.0 协议；4-bit MLX 体积约 32.15 GB（3-bit 约 25.22 GB），48 GB 内存的苹果芯片笔记本就能在本地流畅跑起。用“毫无商业枷锁的端侧小模型”守住开发者口碑，同时把“重型多模态旗舰”收拢进云端订阅与企业工作台，正是 2026 年末通义千问给出的新均衡。</p><h2>当代码仓库比新闻稿早两周剧透产品</h2><p>阿姆斯特丹这场活动还留下了一个很有时代感的小插曲：比起舞台上的即兴发言，通义团队自己的开源终端编程工具 Qwen Code 仓库，反而提前两周准确剧透了 Qwen 4 的核心规格。10 月 28 日——也就是大会前一天——仓库合并了一笔编号 15762 的提交，把 qwen4-max、qwen4-plus 等标识的默认上下文窗口从 262,144 上调到 1,000,000 Token；三天后的另一笔提交又为全系挂上了低、中、极高三档思考强度开关。</p><p>这件小事说明，模型与外围 Agent 框架（Harness）的联合开发，在中国头部实验室里同样已经成了标配。官方明确提到，Qwen4-Max 与编程平台 Qoder 是协同设计的产物，并且原生兼容 OpenAI Chat Completions、Responses 以及 Anthropic Messages 两套主流接口协议，还把 Token Plan 直接接进了 Claude Code、Cursor 与 Qwen Code。</p><p>把接口兼容做得如此“不挑食”，折射出中国云厂商出海时的务实姿态。阿里云很清楚，欧美开发者不会为了试一个新模型就把整套编辑器和智能体框架推倒重来；想让 Qwen4-Max 和荷兰新建的欧洲数据中心真正跑起调用量，最省摩擦的办法就是把自己做成现有工作流里可以无缝切换的底层引擎，再配合 JetBrains 等伙伴做早期接入。</p><p>不过，这种“先接入、再靠低价走量”的打法，也有一道绕不过去的工程门槛：在编程和长链路 Agent 任务里，开发者计较的不只是每百万 Token 省下几美元，还有每轮思考的等待延迟。24 分钟完成一轮综合基准的冗长思考，适合后台无人值守批处理，却很难替代交互式编码里秒级响应的体感。</p><h2>“真实世界智能体”的三重现实约束</h2><p>回到郭旭东演讲的标题——“走向真实世界智能体（Towards Real-World Agents）”。把阿姆斯特丹多场分论坛与 Qwen 4 的首月表现合在一起看，真实世界对智能体提出的要求，远比单次问答榜复杂。第一重约束是工具调用的稳定性与可控成本：如果智能体完成一项研究或修补一个代码库需要连续跑几十步，每一步多吐几千个冗余思考 Token，账单和延迟都会按步数复利放大。</p><p>第二重约束是企业数据主权与沙箱边界。阿姆斯特丹现场专门设置了智能体云与安全沙箱议题，强调输入决策、沙箱执行、身份权限与数据留存之间的隔离；这也是阿里云把首座荷兰双数据中心区域与欧洲本地合规同步端上台面的原因。对欧洲企业来说，模型跑分差五分可以忍受，数据出境边界不清楚则根本进不了采购清单。</p><p>第三重约束则是开源社区的信任预期。过去两年，通义千问凭着几乎全系 Apache 2.0 开源攒下了全球最庞大的衍生模型生态；如今一旦把最强的 Max 档收归闭源，而把小模型留作开源，开发者自然会追问：接下来待发布的 Qwen4-Plus、Flash 和 27B 到底哪些会放出权重，又会贴上哪一档许可证？</p><p>值得肯定的是，通义团队至少没有在口径上打马虎眼——Qwen4-Max 明确标出权重不开放，而 35B-A3B 则爽快给了 Apache 2.0。把规则讲在明处，远比顶着开源旗号却在商用条款里暗设门槛更能留住工程团队的耐心。</p><h2>2027 年检验通义双轨策略的三把尺子</h2><p>把阿姆斯特丹舞台上的愿景放进 2026 年末的现实坐标系里，通义千问其实在替所有云厂商旗下的大模型实验室趟一条新路：在训练成本向数万亿参数攀升、推理定价又被激烈竞争不断压低的夹缝里，能不能一边靠端侧开源守住全球开发者基本盘，一边靠闭源旗舰和云上智能体工作台把商业账算平？</p><p>这条路能否走通，不靠发布会口号，而取决于接下来两三个季度里几件可核验的工程交付：</p><ul><li>看其余档位的兑现与许可：幻灯片上预告的 Qwen4-27B、Flash 与 Plus 何时落地，27B 能否延续 Apache 2.0 并顺畅塞进 32 GB 内存笔记本。</li><li>看旗舰模型的思考速度与性价比：Qwen4-Max 能否在不牺牲准确率的前提下，把 24 分钟级的长任务耗时压回交互式编程可接受的区间。</li><li>看闭源溢价是否站得住：如果下一代开源小模型与竞争对手的开放权重持续逼近，Qwen4-Max 在 Qoder 与 QwenWork 里能否交出足够拉开代差的真实任务完成率。</li></ul>
+    <ul><li>架构省算力逻辑：通过外挂 328B n-gram 嵌入查表层与稀疏激活，Qwen4-Max 在 2.4T 总参数下只激活 71B，把单位 Token 价格压到 $1.50/$4.50，但冗长思考仍拖慢端到端耗时。</li><li>开源策略分化：打破 Qwen 3.8-Max 开放权重的先例，Qwen 4 正式走向“旗舰闭源保云端溢价、端侧小模型 Apache 2.0 保开发者生态”的双轨制。</li><li>务实的海外接入：原生兼容 OpenAI / Anthropic 协议、支持 Claude Code 与 Cursor 接入 Token Plan，并同步落地荷兰云区域，尽量降低欧洲团队的切换摩擦。</li></ul><p>通义千问在 2026 年末迈出的这一步很现实：开源不是道德表态，而是生态与商业化之间的动态平衡。当一家实验室同时要养活万亿参数预训练、全球云区域和数百万本地开发者，把边界划清楚往往比含糊承诺更长久。</p>
+    <h2>资料来源</h2><ol><li><a href="https://www.youtube.com/watch?v=LSysmsQfNHE">Alibaba Cloud — Xudong Guo: Qwen: Towards Real-World Agents (YouTube, 2026-11-09)</a></li><li><a href="https://www.anopenroom.com/amsterdam/events/apsara-conference-2026-1029">An Open Room — Apsara Conference 2026 Amsterdam Agenda (2026-10-29)</a></li><li><a href="https://emergent.sh/news/alibaba-teases-qwen4-lineup-apsara-due-next">Emergent — Alibaba Teases Qwen4 Lineup at Apsara Amsterdam (2026-10-30)</a></li><li><a href="https://felloai.com/qwen-4/">Fello AI — Qwen4-Max Specs, Pricing &amp; Qwen4-35B-A3B Open-Weight Tracker (Updated 2026-12-28)</a></li></ol>
+  </article></main></noscript></div>
+  </body>
+</html>
